@@ -2,7 +2,7 @@
 
 An adults-only comedy game about not pointing out the obvious. Swearing and bad taste throughout.
 
-Twelve scenes, eight endings each. Be polite while everything around you begs you not to be.
+Twelve scenes, nine endings each. Be polite while everything around you begs you not to be.
 
 ## Play
 
@@ -10,17 +10,21 @@ Play online at https://rosc0.github.io/dont-say-it/ or open `index.html` in a br
 
 ## How it works
 
-- **Dodge:** safe, but raises the Urge by 17.
-- **Lie:** raises the Urge by 9. Some lies change a later part of the scene.
-- **Slip:** lowers the Urge by 14. The third slip ends the scene.
-- **Blurt:** ends the scene straight away.
-- **Timer:** each question is about 7% quicker than the one before it.
-- **Silence:** when the timer runs out, the Urge goes up by 24.
+Every question has four answers:
 
-At 100 the Urge wins. From 35, one polite option can turn rude while you read it.
+- **One good answer:** costs only the time you took, and lowers Suspicion by 5.
+- **Two dodgy answers:** lower the Urge by 12 and raise Suspicion by 34.
+- **One bad answer:** ends the scene straight away.
+
+There are two bars, and either one can end the scene at 100:
+
+- **The Urge** climbs while you dither, by up to 20 a question. At 100 you blurt it out.
+- **Suspicion** is how close they are to losing their temper.
+
+Running out of time counts as silence, which raises both. Each question is about 7% quicker than the last. When time is nearly out, a red flash hops between random answers to put you off.
 
 ## Editing scenes
 
-Everything is in `index.html`. Scenes live in the `scenes` array, and the helpers `D`, `L`, `S` and `B` make dodge, lie, slip and blurt options. A beat can be a function of the flags set by earlier lies. The drawings are inline SVG in the `art` object.
+Everything is in `index.html`. Scenes live in the `scenes` array, and the helpers `D`, `L`, `S` and `B` make good, good-but-a-lie, dodgy and bad options. Each beat needs one bad option, two dodgy ones (the second half of `D` counts as one) and at least one good one. A beat can be a function of the flags set by earlier lies. The drawings are inline SVG in the `art` object.
 
 Found endings are saved in the browser's local storage.
