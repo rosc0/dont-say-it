@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Don't Fucking Say It</title>
+<meta name="claude:search" content="An adults-only comedy text game about not blurting out the obvious. Pick polite replies against a timer while an Urge meter fills and your options turn rude. Five cartoon scenes, each with eight endings to collect. Also called the faux pas game.">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#21121f;--paper:#fff;--hot:#ff3d5a;--bg:#ffc61a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;color-scheme:light;overflow-x:clip}
+h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);padding:10px 14px;text-align:left}
+button:focus-visible{outline:4px solid var(--hot);outline-offset:2px}
+.go{background:var(--ink);color:#fff;text-align:center;font-weight:700}
+[hidden]{display:none!important}
+main{max-width:620px;margin:auto;min-height:100%;padding:14px 16px 20px;display:flex;flex-direction:column;gap:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#home h1{font-size:clamp(42px,13vw,72px)}
+#mouthbig{width:100%;max-height:200px}
+#home p{margin:0}
+#list{display:grid;gap:10px}
+#list button{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:8px 12px 8px 8px}
+#list svg{width:72px;height:60px;border-radius:8px;display:block}
+#list b{display:block;font-size:17px;line-height:1.2}
+#list small{font-size:14px}
+</style>
+<main id="home">
+  <h1>Don't Fucking Say It</h1>
+  <svg id="mouthbig" viewBox="0 0 400 150" role="img" aria-label="A mouth clamped shut, trying not to speak">
+    <path d="M30 78Q110 20 165 42Q200 58 235 42Q290 20 370 78Q290 136 200 132Q110 136 30 78Z" fill="#ff3d5a" stroke="#21121f" stroke-width="7"/>
+    <path d="M52 78q18-14 37 0t37 0 37 0 37 0 37 0 37 0 37 0 37 0" fill="none" stroke="#21121f" stroke-width="7" stroke-linecap="round"/>
+    <path d="M120 108Q200 126 280 108" fill="none" stroke="#ff9aa8" stroke-width="8" stroke-linecap="round"/>
+    <path d="M22 28L44 44M200 8V28M378 28L356 44" stroke="#21121f" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+  <p><b>Something is very obviously wrong. Be polite anyway.</b> Dodging builds the Urge. Lying is easier, but lies come back. Letting a little slip relieves the pressure, and they'll only forgive it twice.</p>
+  <p>Adults only: swearing and bad taste throughout.</p>
+  <div id="list"></div>
+  <button id="timer" aria-pressed="true"></button>
+</main>
+
+<style>
+#game{height:100%;min-height:560px}
+#top{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center}
+#quit{padding:0;text-align:center;font-weight:700;font-size:20px}
+#bar{height:26px;border:3px solid var(--ink);border-radius:13px;background:#fff;overflow:hidden}
+#fill{height:100%;width:20%;background:var(--hot);transition:width .5s}
+#top span{font-size:14px;font-weight:700}
+#pips{display:flex;gap:4px}#pips i{width:16px;height:16px;border:3px solid var(--ink);border-radius:50%;background:#fff}#pips i.on{background:var(--ink)}
+#stage{flex:1 1 180px;min-height:150px;max-height:330px;margin:0 -16px;border-block:4px solid var(--ink);overflow:hidden}
+#stage svg{width:100%;height:100%;display:block}
+.thing{transform-box:fill-box;transform-origin:center;transition:transform .5s;transform:scale(calc(.85 + var(--u,0)*.5))}
+.blink{animation:bl .7s steps(2) infinite}@keyframes bl{50%{opacity:.15}}
+#say{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 14px}
+#say p{margin:0}#say p+p{margin-top:6px}
+#dir{font-style:italic}#you{font-weight:500;color:#a3103a}
+#clock{height:8px;border-radius:4px;background:#0003;overflow:hidden}#clock i{display:block;height:100%;background:var(--ink);width:100%}
+#opts{display:grid;gap:8px}
+#opts button{font-weight:500}
+#opts .rude{background:var(--hot);color:#21121f;animation:sh .12s 5}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tense #stage svg{animation:sh .25s infinite}
+</style>
+<main id="game" hidden>
+  <div id="top"><button id="quit" aria-label="Leave scene">✕</button>
+    <div><span>The Urge</span><div id="bar" role="meter" aria-label="The Urge" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div></div>
+    <div><span>Slips</span><div id="pips"><i></i><i></i><i></i></div></div></div>
+  <div id="stage"></div>
+  <div id="say" aria-live="polite"><p id="you"></p><p id="dir"></p><p id="line"></p></div>
+  <div id="clock"><i></i></div>
+  <div id="opts"></div>
+</main>
+
+<style>
+#end h2{font-size:clamp(32px,9vw,48px)}
+#end .pic{height:220px;margin:-14px -16px 0;border-bottom:4px solid var(--ink)}#end .pic svg{width:100%;height:100%;display:block}
+#end p{margin:0;font-size:17px}
+#found{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+#found li{border:2px solid var(--ink);border-radius:20px;padding:3px 11px;font-size:14px;background:#fff}#found li.no{background:none;border-style:dashed}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+</style>
+<main id="end" hidden>
+  <div class="pic"></div><p id="kind"></p><h2></h2><p id="tale"></p>
+  <p id="count"></p><ul id="found"></ul>
+  <button class="go" id="again">Do that again, but worse</button>
+  <div class="row"><button id="copy">Copy my shame</button><button id="menu">Other scenes</button></div>
+</main>
+
+<script>
+{
+const K='#21121f';
+// ---------- drawing ----------
+const man=(x,y,s,o)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="${K}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-75 175Q-72 78 -28 72H28Q72 78 75 175Z" fill="${o.top}"/>${o.chest||''}
+<path d="M-17 50V76Q0 90 17 76V50Z" fill="${o.skin}"/>
+<circle cx="-46" cy="8" r="11" fill="${o.skin}"/><circle cx="46" cy="8" r="11" fill="${o.skin}"/>
+<path d="M-45 -8Q-45 -52 0 -52Q45 -52 45 -8V18Q42 64 0 64Q-42 64 -45 18Z" fill="${o.skin}"/>
+${o.hair||''}<circle cx="-17" cy="2" r="9" fill="#fff"/><circle cx="17" cy="2" r="9" fill="#fff"/>
+<circle cx="${-17+(o.look||0)}" cy="3" r="3" fill="${K}"/><circle cx="${17+(o.look||0)}" cy="3" r="3" fill="${K}"/>
+${o.brow||'<path d="M-28 -15L-10 -18M10 -18L28 -15" fill="none"/>'}
+<path d="M0 6Q11 22 -2 23" fill="none"/>${o.face||''}${o.mouth||'<path d="M-18 35Q0 54 18 35Z" fill="#fff"/>'}${o.neck||''}</g>`;
+const wrap=(bg,i)=>`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="260" fill="${bg}"/>${i}</svg>`;
+const tie=`<g class="thing"><path d="M0 82L-78 48Q-90 84 -78 120Z" fill="#7a1fd1"/><path d="M0 82L78 48Q90 84 78 120Z" fill="#7a1fd1"/><path d="M-70 64L-20 80M-70 104L-20 86M70 64L20 80M70 104L20 86" stroke="#c48bff" fill="none"/><circle cy="82" r="15" fill="#ffe34d"/><circle class="blink" cy="82" r="9" fill="#ff3d5a"/></g>`;
+const ring=Array.from({length:18},(_,i)=>{const a=i*Math.PI/9,r=i%2?50:60;return`<path d="M${Math.cos(a)*13} ${Math.sin(a)*11}Q${Math.cos(a+.15)*32} ${Math.sin(a+.15)*26} ${Math.cos(a)*r} ${Math.sin(a)*r*.8}"/>`}).join('');
+const trev={skin:'#f0b690',hair:`<path d="M-45 -6Q-52 -40 -30 -44Q0 -62 46 -26L45 -6Q30 -32 -8 -32Q-36 -30 -45 -6Z" fill="#8d8d96"/>`,face:`<path d="M-26 31Q-14 20 0 27Q14 20 26 31Q12 38 0 33Q-12 38 -26 31Z" fill="#8d8d96"/><path d="M-26 2m-3 0a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M5 2a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M-5 2H5" fill="none"/>`,mouth:`<path d="M-10 44Q0 50 10 44" fill="none"/>`};
+const gin='#e8641b',brow=`<path d="M-32 -12Q-16 -24 0 -15Q16 -24 32 -12" fill="none" stroke="${gin}" stroke-width="10"/>`;
+const tash=`<path d="M0 28Q-20 18 -34 36Q-16 42 0 34Q16 42 34 36Q20 18 0 28Z" fill="${gin}"/>`;
+const ginger=`<path d="M-45 -6Q-56 -48 -22 -50Q0 -70 24 -50Q56 -46 45 -6Q36 -34 0 -32Q-36 -34 -45 -6Z" fill="${gin}"/>`;
+const art={
+ jerry:wrap('#ffc61a',`<rect x="26" y="26" width="104" height="92" fill="#8fdcff" stroke="${K}" stroke-width="4"/><path d="M78 26V118M26 72H130" stroke="${K}" stroke-width="4"/><path d="M296 30h78v60h-78z" fill="#fff" stroke="${K}" stroke-width="4"/><path d="M308 76l16-14 14 8 24-28" fill="none" stroke="#ff3d5a" stroke-width="5"/><rect y="222" width="400" height="38" fill="#e08a00"/>`+man(205,92,1,{skin:'#f6c39c',top:'#5ec2b0',hair:`<path d="M-45 -8Q-50 -30 -38 -36M45 -8Q50 -30 38 -36" fill="none" stroke="#7b4a21" stroke-width="10"/><path d="M-20 -50Q-4 -66 16 -50" fill="none" stroke="#7b4a21"/>`,neck:tie})),
+ art:wrap('#e8432e',`<rect y="214" width="400" height="46" fill="#9c2418"/><rect x="150" y="24" width="214" height="176" fill="#d9a520" stroke="${K}" stroke-width="5"/><rect x="164" y="38" width="186" height="148" fill="#ffd9b8" stroke="${K}" stroke-width="4"/><g transform="translate(257 112)"><g class="thing" stroke="#9a3c43" stroke-width="4" fill="none" stroke-linecap="round"><ellipse rx="64" ry="52" fill="#f2a08c" stroke="none"/><ellipse rx="40" ry="32" fill="#d9717a" stroke="none"/>${ring}<ellipse rx="10" ry="8" fill="#4b1420" stroke="none"/></g></g>`+man(78,112,.9,{skin:'#c98a5e',top:'#232a6b',look:4,hair:`<path d="M-50 40Q-66 -58 0 -60Q66 -58 50 40Q40 20 42 -16Q0 -20 -20 -34Q-40 -10 -42 6Z" fill="#33202b"/>`,neck:`<path d="M-26 78Q0 104 26 78" fill="none" stroke="#ffe34d" stroke-width="8"/>`})),
+ funeral:wrap('#a68be0',`<rect y="200" width="400" height="60" fill="#3d2a66"/><path d="M0 0H52Q60 90 26 200H0ZM400 0H348Q340 90 374 200H400Z" fill="#43307a"/><g stroke="${K}" stroke-width="4"><rect x="76" y="36" width="116" height="132" fill="#d9a520"/><rect x="87" y="47" width="94" height="110" fill="#b9d5e8"/></g><svg x="87" y="47" width="94" height="110" viewBox="0 0 94 110">${man(47,52,.66,{...trev,top:'#2c3140'})}</svg><path d="M58 186H212L226 236H44Z" fill="#8a4b22" stroke="${K}" stroke-width="4"/><path d="M84 210H186" stroke="#ffd34d" stroke-width="6"/><g class="thing">${man(290,104,.95,{...trev,top:'#2c3140',look:-3,chest:`<path d="M-14 74L0 130L14 74Z" fill="#fff"/><path d="M-5 84H5L8 124L0 134L-8 124Z" fill="#111"/>`})}</g>`),
+ baby:wrap('#27b5a6',`<rect y="212" width="400" height="48" fill="#12786d"/><path d="M0 20Q100 60 200 24T400 20" fill="none" stroke="${K}" stroke-width="3"/><path d="M50 38l14 28 14-24zM140 40l14 26 14-32zM236 24l16 28 12-26zM320 30l14 28 14-28z" fill="#ffe34d" stroke="${K}" stroke-width="3"/>`+man(304,104,.9,{skin:'#ffd3b0',top:'#31519c',hair:ginger,brow,face:tash,look:-4,mouth:`<path d="M-8 46H8" fill="none"/>`})+`<path d="M44 176H224L204 244H64Z" fill="#fff" stroke="${K}" stroke-width="4"/><g class="thing">${man(134,128,.8,{skin:'#ffd3b0',top:'#ffe34d',hair:`<path d="M-8 -52Q-2 -76 14 -62" fill="none" stroke="${gin}" stroke-width="8"/>`,brow,face:`<g opacity=".8">${tash}</g>`,mouth:`<path d="M-8 46Q0 52 8 46" fill="none"/>`})}</g><path d="M50 190H218" stroke="#27b5a6" stroke-width="8"/>`),
+ tattoo:wrap('#ff8a2b',`<circle cx="340" cy="52" r="34" fill="#ffe34d"/><path d="M0 172Q60 140 130 168T280 160T400 172V260H0Z" fill="#4d9e3a"/><g stroke="${K}" stroke-width="4"><path d="M32 158H112Q106 204 72 204Q38 204 32 158Z" fill="#d6262f"/><path d="M52 202L40 250M92 202L104 250" /><path d="M52 138q-10-14 0-26t0-26M84 138q-10-14 0-26t0-26" fill="none" stroke="#fff"/></g>`+`<g transform="translate(232 78)" stroke="${K}" stroke-width="4" stroke-linejoin="round"><path d="M-130 190Q-122 60 -44 52H44Q122 60 130 190Z" fill="#f4ab83"/><path d="M-130 190Q-122 60 -58 52L-96 190ZM130 190Q122 60 58 52L96 190Z" fill="#3aa0dc"/></g>`+man(232,62,.82,{skin:'#f4ab83',top:'none" stroke="none',chest:'<path d="M-75 175Q-72 78 -28 72H28Q72 78 75 175Z" fill="#f4ab83" stroke="none"/>',hair:`<path d="M-46 0Q-50 -22 -40 -30M46 0Q50 -22 40 -30" fill="none" stroke="#eee" stroke-width="10"/>`,face:`<path d="M-40 30Q-34 74 0 76Q34 74 40 30Q20 24 0 28Q-20 24 -40 30Z" fill="#eee"/>`})+`<g class="thing" font-family="'Bowlby One',Impact,sans-serif" text-anchor="middle" fill="#1d3a5f" font-size="21"><text x="232" y="172" textLength="118" lengthAdjust="spacingAndGlyphs">ONLY GOD</text><text x="232" y="196" textLength="134" lengthAdjust="spacingAndGlyphs">CAN JUG ME</text></g>`)
+};
+// ---------- scenes. k: d dodge, l lie, s slip, b blurt. m/mr: what it mutates into ----------
+const D=(t,r,m,mr)=>({k:'d',t,r,m,mr}),L=(t,r,f)=>({k:'l',t,r,f}),S=(t,r)=>({k:'s',t,r}),B=(t,e)=>({k:'b',t,e});
+const scenes=[
+{id:'jerry',bg:'#ffc61a',name:"Jerry's new bow tie",sub:'Work, Monday, 8:58am',beats:[
+ {d:'Jerry walks in. The bow tie is velvet. It is enormous. It has a small working light.',w:'Jerry',t:'Morning! Notice anything different about me?',o:[
+  D('New haircut?','"Nope! Bit higher than my dick, bit lower than my face."','New hairbow?','"Hair... bow?" His hand drifts to his throat.'),
+  L('Ooh, yes. Very dapper.','"Dapper! That\'s exactly what the man at the magic shop said!"'),
+  B('Did you lose a bet with a magician?','magic')],q:'You say nothing. Jerry does a slow twirl to help you.'},
+ {d:'Karen from HR leans in. The light starts blinking.',w:'Karen',t:'We were just saying how BRAVE you are, Jerry.',o:[
+  S('So, so brave.','You said it the way people say it to a man in a hospital gown. Jerry noticed.'),
+  D('Anyway! Spreadsheets!','"Love your focus," says Jerry, leaning over your desk. It brushes your cheek. It\'s warm.','Anyway! Spreadties!','"Spread... ties?" Karen writes something down.'),
+  L('I honestly love it.','Jerry wells up. "I\'ll remember you said that."','love')],q:'Karen mouths "say something" at you. The light blinks faster.'},
+ {w:'Jerry',t:"The wife wouldn't get in the car with it. Jealous, I reckon. What do you reckon?",o:[
+  D('Marriage is complicated.','"You\'re telling me. She\'s asked me to sleep in the shed with it."','Marriage is a neck-sized commitment.','"Why neck-sized?" You have no follow-up.'),
+  L('Definitely jealous.','"I KNEW it. I\'m texting her that you said so." He is. He\'s texting her.'),
+  B("I reckon she's got fucking eyes, Jerry.",'eyes')],q:'"Lost for words," says Jerry. "So was she. For nine days."'},
+ {d:'Pete from IT stops dead and rubs his face.',w:'Pete',t:"Is something flashing in here? I've been having a thing with my eyes.",o:[
+  D("It's probably the router.",'Pete restarts the router. The whole building goes offline. You did that.',"It's probably the throat router.",'"The what router?" Pete looks at Jerry. Jerry looks at you.'),
+  S("It's Jerry. From the neck.",'"Cheers," says Pete. "Thought I was dying." Jerry turns the brightness down, sadly.'),
+  L("I can't see anything flashing.",'"Oh God," whispers Pete, and books an optometrist.')],q:'Pete sits down on the floor. "It\'s getting worse," he says.'},
+ f=>f.love?{d:'Jerry pulls a second bow tie out of his bag. It is bigger. It plays music.',w:'Jerry',t:"Since you LOVE it so much, I got you one! Pop it on for the client meeting!",o:[
+  D("Jerry, you shouldn't have.",'"I know! Two hundred dollars!" It starts playing La Cucaracha.',"Jerry, nobody should have. Ever.",'"Ha! ...Ha?" says Jerry.'),
+  L('(Put it on. Die inside.)','You catch your reflection in the microwave. You look like a haunted present.'),
+  B("I'd rather wear your scrotum.",'scrote')],q:'He takes your silence as consent and fastens it from behind.'}
+ :{w:'Jerry',t:"Client meeting in five. They asked if we're a serious company. I said, wait till you see ME.",o:[
+  D("How about I present and you dim the lights?",'"Great idea. It really pops in the dark."',"How about I present and you dim the neck?",'"It doesn\'t dim," says Jerry quietly. "I asked."'),
+  S("They'll certainly remember us.",'Jerry squints at you. The light squints too.'),
+  B("They'll think we make fucking balloon animals.",'scrote')],q:'Jerry salutes. The bow tie catches his thumb. Neither of you mentions it.'},
+ {d:'The client, Margaret, has not blinked in forty seconds. Everyone turns to you.',w:'Margaret',t:"I'm so sorry, I have to ask. What IS that?",o:[
+  D("That's Jerry, our Head of Finance.",'"Finance," repeats Margaret, closing her folder.',"That's Jerry, our Head of Ribbons.",'Jerry says "ribbons?" in the smallest voice you have ever heard.'),
+  L("It's a cultural thing.",'"Which culture?" "...Jerry\'s."'),
+  B("It's a cry for help with a battery in it.",'cry')],q:'The light fills the silence. Blink. Blink. Blink.'}],
+ ends:{magic:['Abracadabra, arsehole','"It was my dad\'s," says Jerry. "He WAS a magician." You sign the card for the memorial show. You are in the memorial show. You get sawn in half.'],
+  eyes:['Eye for an eye','Jerry was on speakerphone. "THANK you," says his wife. They divorce by lunch. She gets the house, he gets the bow tie, and you get Jerry, who needs a couch.'],
+  scrote:['A formal complaint','HR asks you to repeat the sentence for the record. Then slower. Then Karen reads it back to you in full, with the door open.'],
+  cry:['Battery included','Margaret laughs so hard she signs a four-year contract. Jerry is made mascot. He outranks you now.'],
+  boom:['Full bow tie meltdown','"IT\'S A FUCKING BOW TIE, JERRY. IT HAS A LIGHT. WHY DOES IT HAVE A LIGHT." Silence. Jerry presses the knot. Confetti comes out. It was your birthday. This was for you.'],
+  bust:['He noticed',"Jerry unclips it, puts it in a little box, and puts the box in the bin. He wears beige now. Everyone knows it was you."],
+  saint:['Professional of the year','You made it. You shake Jerry\'s hand, walk to the disabled toilet, and scream into a paper towel for eleven minutes. Well done.'],
+  liar:['Casual Tie Day','Your enthusiasm was noted. Bow ties are now policy. They all light up. From space, the office looks like an airport.']}},
+{id:'art',bg:'#e8432e',name:"The boss's painting",sub:'The big reveal, boardroom B',beats:[
+ {d:'Linda whips off the sheet. It is supposed to be abstract. It is an arsehole.',w:'Linda',t:'Eight months, this took me. Tell me what you see.',o:[
+  D('I see... warmth.','"Yes! It does give off a warmth."','I see... wrinkles.','"Those are RAYS," says Linda.'),
+  L('Is it a sunrise?','"FINALLY. My husband looked at it and went straight to bed."'),
+  B("I see a doctor's appointment.",'doctor')],q:'"Speechless," says Linda. "Get closer. Really get your face in it."'},
+ {w:'Linda',t:"It's called 'The Opening'.",o:[
+  D("It's very... centred.",'"Everything leads to the middle," she says, tracing a finger round it.',"It's very... puckered.",'"Puckered?" Linda tilts her head. Then tilts it further.'),
+  S("Yep. That's what it is, alright.",'Linda\'s smile goes slightly flat at one end.'),
+  L('I just want to climb inside it.','Linda grips your arm. "That is EXACTLY how I feel."','inside')],q:'You nod for so long that it becomes a different gesture.'},
+ {w:'Linda',t:'The hole was the hard bit. In the end I just used my finger.',o:[
+  L('The technique really shows.','"I can teach you," says Linda. "You have the hands for it."'),
+  D('Very hands-on process.','"You have to be, or it dries out."','Very hands-in process.','She stops. She thinks. You watch her almost get there.'),
+  B("Linda, you've painted a fucking bumhole.",'bum')],q:'"You\'re picturing it," says Linda. You are. God help you, you are.'},
+ {d:'Graham from Legal wanders in and squints at it.',w:'Graham',t:"Ooh. What does that remind me of? It's on the tip of my tongue.",o:[
+  S('Best keep it off there, Graham.','Graham goes crimson. Linda looks at Graham, then you, then Graham.'),
+  D('A volcano?','"No... I\'ve never seen a volcano in a hand mirror."','A vol-anus?','"A what, sorry?" "Volcano." "That isn\'t what you said."'),
+  L('A donut, definitely.','Graham puts down the donut he was eating. He won\'t pick it up again.')],q:'"Something from home," mutters Graham. "Something I\'ve sat on."'},
+ f=>f.inside?{w:'Linda',t:"Since you want to climb inside it, I've had it printed eight feet wide. For your office. Right behind your head, for video calls.",o:[
+  D('That is a LOT of painting.','"You\'ll look like you\'re emerging from it," she says, delighted.','That is a LOT of arse. Art. ART.','"Art," agrees Linda, slowly.'),
+  L("I'm honoured.",'It goes up at noon. Your mum calls at five past and hangs up.'),
+  B("So I'll look like a shit with a headset.",'reception')],q:'Two men arrive with a ladder. It was never really a question.'}
+ :{w:'Linda',t:"I'm hanging it in reception. Directly above the sign that says 'Please Come In'.",o:[
+  D('That will... welcome people.','"It\'ll be the first thing they smell. SEE. First thing they see."','That will... swallow people.','"Swallow?" Linda underlines something in her notebook.'),
+  S('Is there a back entrance instead?','Linda puts the hammer down. "What\'s wrong with the front?"'),
+  B("Great, we'll look like a colonoscopy clinic.",'reception')],q:'She hammers the nail in, making very direct eye contact.'},
+ {d:'The CEO walks in with two investors, sees it, and stops.',w:'The CEO',t:'Is this the new logo? Somebody explain it to me. You. You were nodding.',o:[
+  D('It represents the company.','"Hm," says an investor. "Honest."','It represents the management.','Nobody laughs. One investor writes "ha".'),
+  L('It stands for openness.','"Openness," says the CEO. "Put it on the vans."'),
+  B("It's an arsehole, sir. We've all been very brave about it.",'vans')],q:'The CEO leans in. His nose is an inch away. You say nothing, and you will remember it forever.'}],
+ ends:{doctor:['Second opinion','A visiting investor is a doctor. She asks who posed for it. She has a follow-up question. Linda books in for Thursday and it saves her life. She still fires you.'],
+  bum:['Critical acclaim','"It\'s a self-portrait," says Linda. You ask if she means spiritually. She does not mean spiritually.'],
+  reception:['Front of house','The receptionist, who has been holding it in since Tuesday, laughs until she needs an ambulance. The paramedics see the painting. Now they need one.'],
+  vans:['Speaking truth to power','A long pause. "Thank Christ," says the CEO. "I thought it was just me." Linda submits it to a gallery out of spite. It sells for $90,000.'],
+  boom:['The hole truth','"IT\'S AN ARSEHOLE. IT\'S A BIG PINK ARSEHOLE AND GRAHAM KNOWS WHOSE." Everybody turns to Graham. Graham leaves the country.'],
+  bust:['She sees it now','Linda steps back. She tilts her head. You watch eight months of joy leave a human face. "Oh," she says. "Oh no. I gave one to my mother."'],
+  saint:['Patron of the arts','You said nothing wrong. At home you draw it from memory to show your partner. Your partner finds the drawing first.'],
+  liar:['Artist in residence','Your passion moved her. You\'re the subject of her next piece. She\'ll need you Saturday, in good light, and "bendy".']}},
+{id:'funeral',bg:'#a68be0',name:"The widow's new boyfriend",sub:"Trevor's funeral, sausage rolls provided",beats:[
+ {d:'Barbara introduces her new boyfriend. He is Trevor. He is exactly Trevor. Trevor is in the box.',w:'Barbara',t:'So good of you to come. This is Clive, my new partner.',o:[
+  D('Lovely to meet you, Clive.','"Likewise!" He has Trevor\'s handshake. He has Trevor\'s cough.','Lovely to meet you AGAIN, Clive.','"Have we met?" asks Clive, with Trevor\'s mouth.'),
+  S("Well, you've certainly got a type.",'Barbara laughs, then stops laughing, then looks at the photo.'),
+  B('Jesus Christ, he is risen.','risen')],q:'You look at Clive. At the coffin. At Clive. Clive waves.'},
+ {w:'Clive',t:"People keep fainting when I walk in. Is it hot in here?",o:[
+  D('It is a warm room.','"Trevor ran hot too, apparently," says Clive, taking off Trevor\'s jacket.','It is a warm body.','"Sorry, what?" says everybody.'),
+  L("It's your aftershave. Gorgeous.",'"It\'s Trevor\'s! There was half a bottle left."'),
+  S('You look like a man who\'s been through something.','Clive narrows his eyes. You have seen those eyes narrow before. At golf. In 2019.')],q:'Somebody behind you hits the floor. "There goes another one," says Clive.'},
+ {w:'Barbara',t:"I know it's been quick. But something about him just felt... familiar.",o:[
+  D('Grief is a journey.','"It is," she says. "And Clive already knew where the bathroom was."','Grief is a return journey.','"Return?" says Barbara.'),
+  L("I can't see a resemblance to anyone.",'"THANK you," says Barbara. "I\'ll be quoting you on that."','blind'),
+  B("You've just changed the fucking batteries, Barb.",'battery')],q:'Barbara takes your hand. Clive takes your other hand. It is a very long minute.'},
+ {d:'Great-aunt Maureen, 91, no glasses on, seizes Clive by the face.',w:'Maureen',t:'TREVOR! You look SO much better!',o:[
+  D("That's Clive, Maureen.",'"Well, he\'s done wonders with himself," says Maureen.',"That's Trevor 2, Maureen.",'"There\'s a sequel?" says Maureen, thrilled.'),
+  L("Yes, he's feeling loads better.",'Maureen tells the whole table. There is applause.'),
+  S('Honestly, Maureen? Same.','Maureen winks. Barbara saw the wink.')],q:'Maureen feeds Clive a sausage roll. "They gave you such a lovely send-off," she says.'},
+ f=>f.blind?{d:"Barbara holds Trevor's photo right next to Clive's living face.",w:'Barbara',t:"My sister says they look alike. You said you can't see it. Tell her she's being a cow.",o:[
+  L("Totally different... ears.",'They are the same ears. There is a matching nick in them. "See?" says Barbara.'),
+  D("I'd hate to get involved.",'"You ARE involved," says the sister. "You\'re doing the speech."',"I'd hate to get in the clone zone.",'"The WHAT zone?" says the sister, suddenly on your side.'),
+  B("They've got the same fucking NAME TAG, Barbara.",'suit')],q:'You look from one to the other like it\'s tennis, and both of them are the ball.'}
+ :{d:'Clive is standing beside the portrait. Same suit. Same glasses. Same pose.',w:'Clive',t:"It's his suit, actually. Fits me like a glove. Weird, eh?",o:[
+  D('Suits are funny like that.','"Found a shopping list in the pocket," says Clive. "In my handwriting."','Corpses are funny like that.','Clive pats the suit, slowly, checking it is empty.'),
+  L("It's a very common size.",'"It was tailored," says Barbara.'),
+  B("Mate, they'll bury you by fucking accident.",'suit')],q:'A photographer asks Clive to step out of the frame. Clive is not in the frame.'},
+ {d:'The vicar calls you up to speak. In the front row, Clive gives you a big thumbs up.',w:'The vicar',t:'And now, some words about Trevor, who is sadly no longer with us.',o:[
+  D('Trevor was a good man.','Clive mouths "thank you". You lose your place.','Trevor IS a good man.','A confused murmur. Clive straightens his tie.'),
+  L('He was one of a kind.','Forty people look at Clive. Forty people look back at you.'),
+  B("If you miss him, he's by the fucking sausage rolls.",'rolls')],q:'You stand at the lectern in silence. "Take your time," calls Clive, in Trevor\'s voice.'}],
+ ends:{risen:['Third day','The vicar drops to his knees. So do six others. By teatime Clive has followers, and by Friday he has a tax exemption.'],
+  battery:['Like for like','"Well, the warranty had run out," says Barbara, without missing a beat. Nobody was ready for that. The organist falls off the organ.'],
+  suit:['Identity crisis','Clive looks at the photo properly for the first time. "I was adopted," he says. You have just broken the biggest news of a man\'s life with the word "fucking" in it.'],
+  rolls:['A eulogy to remember','Huge laugh. Biggest laugh the church has ever had. Then a knock from inside the coffin. It\'s only the heating, but four people will never be the same.'],
+  boom:['Seeing double','"THAT\'S HIM. THAT\'S TREVOR. HE\'S RIGHT THERE. WHO THE FUCK IS IN THE BOX?" Someone opens the box to check. It\'s Trevor. He also looks surprised.'],
+  bust:['Barbara gets it','Barbara looks at the photo. At Clive. "Oh, for fuck\'s sake," she says. "I\'ve done it again. He snores, doesn\'t he?" Clive does snore.'],
+  saint:['Rest in peace','Flawless. In the car park, you sit in the car and say "WHAT THE FUCK" once, at a volume that sets off three alarms.'],
+  liar:['Best man',"Nobody has been as supportive as you. The wedding's in June, and you're best man. You're also giving last year's speech again. It still works."]}},
+{id:'baby',bg:'#27b5a6',name:"Your mate's new baby",sub:"Tom and Jess's place, Dave is here too",beats:[
+ {d:'The baby has one long ginger eyebrow and a faint moustache. You know one man like that. It\'s Dave. Tom is not ginger. Jess is not ginger.',w:'Tom',t:"Here he is! Meet Alfie. Everyone says he's got my eyes.",o:[
+  D('He definitely has eyes.','"Two of them!" says Tom proudly.','He definitely has Dave\'s. Days. Ahead of him.','"Days ahead of him," repeats Tom. "That\'s beautiful. Strange, but beautiful."'),
+  L('Spitting image of you, mate.','Tom\'s chin wobbles. "You\'re the first person to say it. The others just leave."','image'),
+  B('And whose fucking eyebrow?','brow')],q:'The baby looks at you. He knows. He raises the eyebrow.'},
+ {d:'Dave is sweating through his shirt.',w:'Dave',t:"All babies look the same, don't they? Ha ha. Ha. Who wants a beer?",o:[
+  D('Beer, yes, please, now.','Dave opens it with his teeth. Alfie, toothless, tries to open his bottle the same way.','Bear, yes, like father like... beer.','"Like father like beer?" says Tom. Dave has stopped breathing.'),
+  L('Totally the same, all babies.','"Exactly," says Dave, far too loudly, for the third time.'),
+  S("Some look more the same than others, Dave.",'Dave chokes. Tom pats his back. "You alright, Uncle Dave?"')],q:'Dave fills the silence by laughing for nineteen seconds.'},
+ {w:'Tom',t:"Funny thing, the ginger. Jess says it's from my side. Nobody on my side is ginger. Skipped ten generations!",o:[
+  D('Genetics, eh?','"Mad stuff," says Tom. "Jess won\'t let me google it."','Gene-Dave-ics, eh?','"Gene-what-ics?" Jess drops a plate in the kitchen.'),
+  L('That does happen, yeah.','"That\'s what Dave said! Dave looked it up for us."'),
+  B('It skipped ten generations and a fucking fence.','fence')],q:'Jess appears at the door, makes eye contact with you, and slowly shakes her head.'},
+ {d:"Tom's mum is holding a photo album.",w:"Tom's mum",t:"I can't find ONE baby photo of Tom that looks like him. Isn't that odd? You've known us for years. Isn't it odd?",o:[
+  D('Babies change so much.','"So they shave, do they?" says Tom\'s mum.','Dads change so much.','Tom\'s mum closes the album with a snap. "Go on," she says.'),
+  S('Have you tried a different album?','She looks across the room, straight at Dave, and doesn\'t look away.'),
+  L("I think he's got YOUR nose.",'"This is a fake nose, love," she says. "Boating accident."')],q:'She nods, slowly. "That\'s what I thought," she says.'},
+ f=>f.image?{w:'Tom',t:"Since you see the likeness, will you tell Jess? She cries whenever I bring it up. Do it now. JESS! Come and hear this!",o:[
+  L("They're like twins, Jess.",'"Yes," says Jess, gripping the doorframe. "Aren\'t they."'),
+  D("I've suddenly got something in my throat.",'"Is it the truth?" whispers Dave, only to you.',"I've suddenly got something in my Dave.",'"In your WHAT?" says Jess, Tom, Dave and Tom\'s mum.'),
+  B('Jess, a word about your fucking colour scheme.','test')],q:'"They\'re overcome," explains Tom, and hugs all of you at once.'}
+ :{w:'Tom',t:"Look at this! He only stops crying when Dave holds him. Dave's a natural!",o:[
+  D("Dave's good with his hands.",'Jess makes a noise like a kettle.',"Dave's good in the sack. With. The. Nappy sack.",'"He does do the nappies," says Tom. "All of them. Since day one."'),
+  S("Yeah, he's been very involved.",'Dave stares at you over the baby. The baby stares at you too. Same stare.'),
+  B("It's a fucking factory setting, Tom.",'test')],q:'Dave and Alfie scratch their noses at the exact same time.'},
+ {d:'The photographer is lining up a family portrait.',w:'Photographer',t:'Lovely! Now, just Dad in with the baby, please. No, sorry sir, not you. The DAD.',o:[
+  D("That's Tom. Tom is standing right there.",'"Oh! And who\'s this?" "Dave." "Right," says the photographer. "Got it. Right."',"That's Tom. Tom is... legally there.",'"Legally?" says Tom.'),
+  L('Everyone in! Big group one!','Saved it. Everyone crams in. Alfie reaches for Dave.'),
+  B("You'll need a wider lens and a lawyer.",'lawyer')],q:'Nobody moves. The photographer looks at Dave, then Tom. "Oh," he says. Click.'}],
+ ends:{brow:['Raised eyebrow','Everybody looks at Alfie. Everybody looks at Dave. Dave puts a hat on. Dave puts a hat on Alfie. They are the same hat.'],
+  fence:['Good fences','"What fence?" says Tom. You point at the fence. There is a little gate in it. There is a worn path to the little gate. "I thought that was possums," says Tom.'],
+  test:['Plot twist','"Oh, we used a donor," says Jess. "Dave. We told everyone in the group chat." You muted the group chat in March.'],
+  lawyer:['Say cheese','The camera catches the exact moment everyone understands. It wins Wedding & Family Photo of the Year. You\'re in the corner, mid-word, eating a mini quiche.'],
+  boom:['Who\'s the daddy','"HE\'S GOT A FUCKING MOUSTACHE, TOM. HE\'S SIX WEEKS OLD AND HE\'S GOT DAVE\'S MOUSTACHE." A terrible hush. Then Alfie says his first word. It\'s "Dave".'],
+  bust:['Penny drops','Tom looks at Alfie, then Dave. "Mate," he says softly, "has he been copying your eyebrow?" He is so close. He is so, so close.'],
+  saint:['Uncle Discretion','Nobody can prove you noticed. Jess posts you a bottle of whisky with no note. Dave posts you a better one.'],
+  liar:['Godparent','Tom was so touched that you\'re now the godparent. You\'ll be lying at every birthday for eighteen years. Alfie\'s already asked you about it, with his eyebrow.']}},
+{id:'tattoo',bg:'#ff8a2b',name:"Father-in-law's tattoo",sub:'Backyard barbecue, 34 guests',beats:[
+ {d:'Ron rips his shirt open. Across his chest, in letters two inches high: ONLY GOD CAN JUG ME.',w:'Ron',t:'Sixty-fifth birthday present to meself. Go on. Read it out.',o:[
+  D('Only God can... yep. Wow.','"Gives you chills, eh?" It does. It really does.','Only God can jug... yep. Wow.','"You say it funny," says Ron.'),
+  L('Powerful words, Ron.','"I want \'em on me headstone," says Ron. It\'s already ordered.'),
+  B('And how often does He jug you, Ron?','jug')],q:'"Take your time," says Ron, flexing. The G moves closer to you.'},
+ {w:'Ron',t:"Bloke did it half price. Said he'd never met a customer so sure about the spelling.",o:[
+  D('You got a good deal.','"Three letters cheaper than the quote!" says Ron. It\'s two letters, but one thing at a time.','You got a good d-e-a-l. Spelled normally.','"Why\'d you spell it?" says Ron.'),
+  S('I bet he still talks about you.','"What\'s that supposed to mean?" The tongs stop clicking.'),
+  L("It's beautiful lettering.",'"Runs in the family, good with words," says Ron, winking at you with pride.')],q:'Ron takes your silence for respect, and gives you the big sausage.'},
+ {d:'Sheila, your mother-in-law, has had four wines.',w:'Sheila',t:'I told him to get it checked. He swore he\'d checked it with YOU.',o:[
+  D('I never got that text.','"I sent it twice," says Ron. You scroll up. He did. You replied with a thumbs up.','I never jug that text.','"You never WHAT that text?" says Sheila, sobering up fast.'),
+  L('He did. I said it was perfect.','Ron puts a heavy arm around you. "Perfect," he repeats. "You heard it."','perfect'),
+  B("Sheila, he can't spell fucking 'Ron'.",'ron')],q:'Sheila raises one eyebrow and tops up her wine without looking at the glass.'},
+ {d:'Little Kyle, who has just learned to read, walks up to the chest and points.',w:'Kyle',t:'Juh... uh... guh. Jug. JUG! Why does Grandad say jug?',o:[
+  D('Great reading! Go and play!','"I CAN READ GRANDAD," screams Kyle, running at the other guests.','Great reading! Go and teach Grandad!','"Teach me what?" says Ron.'),
+  L("That's how grown-ups spell judge.",'Kyle will fail a test on Thursday and cite you by full name.'),
+  S("Kyle's the smartest person here.",'"Smartest what?" says Ron. Kyle is still pointing. Kyle will not stop pointing.')],q:'"JUG," says Kyle, louder, in case you didn\'t hear. "JUG. JUG. JUG."'},
+ f=>f.perfect?{w:'Ron',t:"Seeing as you said it's PERFECT, I've booked you in. Tuesday, ten o'clock. Matching. Already paid.",o:[
+  L("Can't wait.",'"Same spelling and everything," says Ron, misting up.'),
+  D("I'm a bit scared of needles.",'"That\'s alright. He uses a sort of a nail."',"I'm a bit scared of vowels.",'"Of owls?" says Ron. Close enough. You nod.'),
+  B("I'd rather get 'Ron's a Dickhead' on my face.",'match')],q:'Ron measures your chest with the tongs. "Plenty of room," he says.'}
+ :{w:'Ron',t:"Next one's going right across me back. I want it in Latin. You went to uni, didn't ya?",o:[
+  D('Maybe keep it short.','"Nah, long. Long as possible. No pictures."','Maybe keep it to numbers.','"What\'s wrong with words?" says Ron, very quietly.'),
+  L('Latin would be so classy.','"That\'s what I said! Carpet diem!"'),
+  B("Ron, you haven't finished fucking up English.",'match')],q:'"I\'ll ask the same bloke, then," says Ron. Somewhere, a needle gets plugged in.'},
+ {d:'Ron climbs onto the chilly bin, shirt open, beer up. Thirty-four guests go quiet.',w:'Ron',t:'Everybody! Read it with me! On three!',o:[
+  D('(Mouth the words silently.)','Everybody else had the same idea. Thirty-four people silently mouth "jug".','(Mouth the word "why".)','Ron reads your lips. It is the only thing he has ever read correctly.'),
+  L('ONLY GOD CAN JUDGE YOU, RON!','A cheer. Ron looks down, moved. Then he looks down again, counting letters.'),
+  B('ONE, TWO, THREE, BUY A FUCKING DICTIONARY!','dict')],q:'"Three!" yells Ron. Silence. A sausage falls through the grill.'}],
+ ends:{jug:['Holy jugs','"Every Sunday," says Ron, dead serious. You\'ve accidentally started a conversation about faith. It lasts four hours. It\'s actually quite moving. He cries on the coleslaw.'],
+  ron:['Three little letters','"It\'s short for Ronald," says Ron. "With a W." Sheila spits wine over the whole pavlova. She checks the marriage certificate. It\'s with a W.'],
+  match:['Ink about it','Ron respects it. Finally, somebody with a bit of spine. He has your quote tattooed on his leg. He spells your name wrong.'],
+  dict:['Crowd work','The whole party erupts. Ron looks down, reads it properly for the first time, and says "Huh." Then, "Still true." He gets a standing ovation.'],
+  boom:['Spell check','"JUDGE! THERE\'S A D! THERE\'S AN E! IT\'S GOT TWO MORE FUCKING LETTERS, RON!" Ron goes very still. "Sheila," he says, "cancel the headstone."'],
+  bust:['He can hear you','Ron buttons his shirt up, one button at a time, holding your eye. He gets the buttons wrong as well. You say nothing. You\'ve learned.'],
+  saint:['In-law of the year','Not one word. On the drive home, your other half says "so, jug" and you have to pull over. You\'re there for an hour.'],
+  liar:['Matching set',"Tuesday, ten o'clock. It hurt. Yours says ONLY DOG CAN JUG ME. Ron cried. It's the closest you've ever been."]}}
+];
+// ---------- game ----------
+const $=i=>document.getElementById(i),key='dfsi-v1';
+let saved={e:{},timer:true};try{saved={...saved,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
+const keep=()=>{try{localStorage.setItem(key,JSON.stringify(saved))}catch{}};
+const show=i=>{for(const s of['home','game','end'])$(s).hidden=s!==i;scrollTo(0,0)};
+const bg=c=>document.documentElement.style.setProperty('--bg',c);
+let sc,n,urge,slips,lies,flags,raf=0,live=false,cur=[],resultText='';
+const names=s=>Object.keys(s.ends);
+function home(){
+ stop();bg('#ffc61a');show('home');
+ $('list').innerHTML=scenes.map((s,i)=>`<button data-i="${i}">${art[s.id]}<span><b>${s.name}</b><small>${s.sub}<br>${(saved.e[s.id]||[]).length} of ${names(s).length} endings found</small></span></button>`).join('');
+ $('timer').textContent=saved.timer?'Timer is on. Tap to play without it':'Timer is off. Tap to bring back the panic';
+ $('timer').setAttribute('aria-pressed',saved.timer);
+}
+function stop(){cancelAnimationFrame(raf);live=false}
+function start(s){sc=s;n=0;urge=20;slips=0;lies=0;flags={};bg(s.bg);$('stage').innerHTML=art[s.id];show('game');meters();beat()}
+function meters(){
+ const u=Math.max(0,Math.min(100,urge));$('fill').style.width=u+'%';$('bar').setAttribute('aria-valuenow',u);
+ $('game').style.setProperty('--u',u/100);$('game').classList.toggle('tense',u>=80);
+ [...$('pips').children].forEach((p,i)=>p.classList.toggle('on',i<slips));
+}
+const text=(you,dir,line)=>{for(const[i,t]of[['you',you],['dir',dir],['line',line]]){$(i).textContent=t||'';$(i).hidden=!t}};
+function beat(){
+ let b=sc.beats[n];if(typeof b==='function')b=b(flags);
+ text('',b.d,`${b.w}: "${b.t}"`);
+ cur=b.o.map(o=>({...o})).sort(()=>Math.random()-.5);
+ $('opts').innerHTML='';
+ cur.forEach(o=>{const e=document.createElement('button');e.textContent=o.t;e.onclick=()=>pick(o);o.el=e;$('opts').append(e)});
+ live=true;
+ const len=(b.d||'').length+b.t.length+cur.reduce((a,o)=>a+o.t.length,0),T=5000+len*48;
+ const mut=urge>=45?cur.find(o=>o.m):null;let left=T,last=performance.now();
+ $('clock').style.visibility=saved.timer?'visible':'hidden';
+ const tick=t=>{
+  if(!live)return;left-=Math.min(100,Math.max(0,t-last));last=t;
+  if(mut&&!mut.bad&&left<T*.55){mut.bad=true;mut.el.textContent=mut.m;mut.el.className='rude'}
+  if(saved.timer){$('clock').firstElementChild.style.width=Math.max(0,left/T*100)+'%';if(left<=0)return pick({k:'q',t:'...',r:b.q})}
+  raf=requestAnimationFrame(tick)};
+ raf=requestAnimationFrame(tick);
+}
+function pick(o){
+ if(!live)return;stop();
+ if(o.k==='b')return finish(o.e,o.t);
+ const k=o.bad?'s':o.k;
+ urge=Math.max(0,urge+{d:17,l:9,s:-22,q:24}[k]);
+ if(k==='s')slips++;if(k==='l'){lies++;if(o.f)flags[o.f]=1}
+ meters();
+ text(k==='q'?'You say nothing.':`You: ${o.bad?o.m:o.t}`,'',o.bad?o.mr:o.r);
+ $('clock').style.visibility='hidden';
+ const e=document.createElement('button');e.className='go';n++;
+ const out=slips>=3?'bust':urge>=100?'boom':n>=sc.beats.length?(lies>=3?'liar':'saint'):'';
+ e.textContent=out==='boom'?"Oh no. It's coming out.":out==='bust'?"They've worked it out":out?'Get out of there':'Keep it together';
+ e.onclick=()=>out?finish(out):beat();
+ $('opts').replaceChildren(e);e.focus({preventScroll:true});
+}
+function finish(id,said){
+ stop();const[t,d]=sc.ends[id],got=saved.e[sc.id]||(saved.e[sc.id]=[]),fresh=!got.includes(id);
+ if(fresh){got.push(id);keep()}
+ const won=id==='saint'||id==='liar',E=$('end');
+ E.querySelector('.pic').innerHTML=art[sc.id];E.style.setProperty('--u',won?.2:1);
+ $('kind').textContent=won?"You didn't fucking say it.":said?`You said: "${said}"`:id==='bust'?'You let too much slip.':'The Urge won.';
+ E.querySelector('h2').textContent=t;$('tale').textContent=d;
+ $('count').textContent=`${fresh?'New ending! ':''}${got.length} of ${names(sc).length} found in this scene.`;
+ $('found').innerHTML=names(sc).map(k=>got.includes(k)?`<li>${sc.ends[k][0]}</li>`:'<li class="no">???</li>').join('');
+ $('copy').textContent='Copy my shame';
+ resultText=`Don't Fucking Say It\n${sc.name}: ${won?'I kept my mouth shut':'I fucking said it'}\nEnding: ${t} (${got.length}/${names(sc).length} found)`;
+ show('end');
+}
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)start(scenes[b.dataset.i])};
+$('timer').onclick=()=>{saved.timer=!saved.timer;keep();home()};
+$('quit').onclick=home;$('menu').onclick=home;$('again').onclick=()=>start(sc);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(resultText);$('copy').textContent='Copied'}catch{$('copy').textContent="Couldn't copy"}};
+addEventListener('keydown',e=>{if(!$('game').hidden&&live&&/^[1-3]$/.test(e.key)&&cur[e.key-1])pick(cur[e.key-1])});
+home();
+}
+</script></body></html>
