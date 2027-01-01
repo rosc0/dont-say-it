@@ -690,7 +690,7 @@ function answers(o){
  const d=o.find(x=>x.k==='d'),good=o.filter(x=>x.k==='d'||x.k==='l');
  return shuffle([good[Math.random()*good.length|0],o.find(x=>x.k==='b'),...o.filter(x=>x.k==='s'),...(d?[{k:'s',t:d.m,r:d.mr}]:[])]);
 }
-const DITHER=20; // Urge gained by using up the whole timer
+const DITHER=24; // Urge gained by using up the whole timer
 function beat(){
  let b=sc.beats[n];if(typeof b==='function')b=b(flags);
  const note=$('stage').querySelector('.note');if(note&&b.n)note.textContent=b.n;

@@ -18,7 +18,7 @@ Every question has four answers:
 
 There are two bars, and either one can end the scene at 100:
 
-- **The Urge** climbs while you dither, by up to 20 a question. At 100 you blurt it out.
+- **The Urge** climbs while you dither, by up to 24 a question. At 100 you blurt it out.
 - **Suspicion** is how close they are to losing their temper.
 
 Running out of time counts as silence, which raises both. Each question is about 7% quicker than the last. When time is nearly out, a red flash hops between random answers to put you off.
