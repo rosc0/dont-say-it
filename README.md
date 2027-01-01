@@ -6,7 +6,7 @@ Five scenes, eight endings each. Be polite while everything around you begs you 
 
 ## Play
 
-Open `index.html` in a browser. There is no build step and nothing to install.
+Play online at https://rosc0.github.io/dont-say-it/ or open `index.html` in a browser. There is no build step and nothing to install.
 
 ## How it works
 
