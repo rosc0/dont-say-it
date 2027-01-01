@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Don't Fucking Say It</title>
-<meta name="claude:search" content="An adults-only comedy text game about not blurting out the obvious. Pick polite replies against a timer while an Urge meter fills and your options turn rude. Five cartoon scenes, each with eight endings to collect. Also called the faux pas game.">
+<meta name="claude:search" content="An adults-only comedy text game about not blurting out the obvious. Pick polite replies against a timer while an Urge meter fills and your options turn rude. Twelve cartoon scenes, each with eight endings to collect. Also called the faux pas game.">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#21121f;--paper:#fff;--hot:#ff3d5a;--bg:#ffc61a}
@@ -50,7 +50,7 @@ main{max-width:620px;margin:auto;min-height:100%;padding:14px 16px 20px;display:
 #fill{height:100%;width:20%;background:var(--hot);transition:width .5s}
 #top span{font-size:14px;font-weight:700}
 #pips{display:flex;gap:4px}#pips i{width:16px;height:16px;border:3px solid var(--ink);border-radius:50%;background:#fff}#pips i.on{background:var(--ink)}
-#stage{flex:1 1 180px;min-height:150px;max-height:330px;margin:0 -16px;border-block:4px solid var(--ink);overflow:hidden}
+#stage{flex:1 1 180px;min-height:150px;max-height:min(400px,66vw);margin:0 -16px;border-block:4px solid var(--ink);overflow:hidden}
 #stage svg{width:100%;height:100%;display:block}
 .thing{transform-box:fill-box;transform-origin:center;transition:transform .5s;transform:scale(calc(.85 + var(--u,0)*.5))}
 .blink{animation:bl .7s steps(2) infinite}@keyframes bl{50%{opacity:.15}}
@@ -58,6 +58,7 @@ main{max-width:620px;margin:auto;min-height:100%;padding:14px 16px 20px;display:
 #say p{margin:0}#say p+p{margin-top:6px}
 #dir{font-style:italic}#you{font-weight:500;color:#a3103a}
 #clock{height:8px;border-radius:4px;background:#0003;overflow:hidden}#clock i{display:block;height:100%;background:var(--ink);width:100%}
+#clock.low{height:14px;margin-block:-3px;background:#fff}#clock.low i{background:var(--hot)}
 #opts{display:grid;gap:8px}
 #opts button{font-weight:500}
 #opts .rude{background:var(--hot);color:#21121f;animation:sh .12s 5}
@@ -114,7 +115,15 @@ const art={
  art:wrap('#e8432e',`<rect y="214" width="400" height="46" fill="#9c2418"/><rect x="150" y="24" width="214" height="176" fill="#d9a520" stroke="${K}" stroke-width="5"/><rect x="164" y="38" width="186" height="148" fill="#ffd9b8" stroke="${K}" stroke-width="4"/><g transform="translate(257 112)"><g class="thing" stroke="#9a3c43" stroke-width="4" fill="none" stroke-linecap="round"><ellipse rx="64" ry="52" fill="#f2a08c" stroke="none"/><ellipse rx="40" ry="32" fill="#d9717a" stroke="none"/>${ring}<ellipse rx="10" ry="8" fill="#4b1420" stroke="none"/></g></g>`+man(78,112,.9,{skin:'#c98a5e',top:'#232a6b',look:4,hair:`<path d="M-50 40Q-66 -58 0 -60Q66 -58 50 40Q40 20 42 -16Q0 -20 -20 -34Q-40 -10 -42 6Z" fill="#33202b"/>`,neck:`<path d="M-26 78Q0 104 26 78" fill="none" stroke="#ffe34d" stroke-width="8"/>`})),
  funeral:wrap('#a68be0',`<rect y="200" width="400" height="60" fill="#3d2a66"/><path d="M0 0H52Q60 90 26 200H0ZM400 0H348Q340 90 374 200H400Z" fill="#43307a"/><g stroke="${K}" stroke-width="4"><rect x="76" y="36" width="116" height="132" fill="#d9a520"/><rect x="87" y="47" width="94" height="110" fill="#b9d5e8"/></g><svg x="87" y="47" width="94" height="110" viewBox="0 0 94 110">${man(47,52,.66,{...trev,top:'#2c3140'})}</svg><path d="M58 186H212L226 236H44Z" fill="#8a4b22" stroke="${K}" stroke-width="4"/><path d="M84 210H186" stroke="#ffd34d" stroke-width="6"/><g class="thing">${man(290,104,.95,{...trev,top:'#2c3140',look:-3,chest:`<path d="M-14 74L0 130L14 74Z" fill="#fff"/><path d="M-5 84H5L8 124L0 134L-8 124Z" fill="#111"/>`})}</g>`),
  baby:wrap('#27b5a6',`<rect y="212" width="400" height="48" fill="#12786d"/><path d="M0 20Q100 60 200 24T400 20" fill="none" stroke="${K}" stroke-width="3"/><path d="M50 38l14 28 14-24zM140 40l14 26 14-32zM236 24l16 28 12-26zM320 30l14 28 14-28z" fill="#ffe34d" stroke="${K}" stroke-width="3"/>`+man(304,104,.9,{skin:'#ffd3b0',top:'#31519c',hair:ginger,brow,face:tash,look:-4,mouth:`<path d="M-8 46H8" fill="none"/>`})+`<path d="M44 176H224L204 244H64Z" fill="#fff" stroke="${K}" stroke-width="4"/><g class="thing">${man(134,128,.8,{skin:'#ffd3b0',top:'#ffe34d',hair:`<path d="M-8 -52Q-2 -76 14 -62" fill="none" stroke="${gin}" stroke-width="8"/>`,brow,face:`<g opacity=".8">${tash}</g>`,mouth:`<path d="M-8 46Q0 52 8 46" fill="none"/>`})}</g><path d="M50 190H218" stroke="#27b5a6" stroke-width="8"/>`),
- tattoo:wrap('#ff8a2b',`<circle cx="340" cy="52" r="34" fill="#ffe34d"/><path d="M0 172Q60 140 130 168T280 160T400 172V260H0Z" fill="#4d9e3a"/><g stroke="${K}" stroke-width="4"><path d="M32 158H112Q106 204 72 204Q38 204 32 158Z" fill="#d6262f"/><path d="M52 202L40 250M92 202L104 250" /><path d="M52 138q-10-14 0-26t0-26M84 138q-10-14 0-26t0-26" fill="none" stroke="#fff"/></g>`+`<g transform="translate(232 78)" stroke="${K}" stroke-width="4" stroke-linejoin="round"><path d="M-130 190Q-122 60 -44 52H44Q122 60 130 190Z" fill="#f4ab83"/><path d="M-130 190Q-122 60 -58 52L-96 190ZM130 190Q122 60 58 52L96 190Z" fill="#3aa0dc"/></g>`+man(232,62,.82,{skin:'#f4ab83',top:'none" stroke="none',chest:'<path d="M-75 175Q-72 78 -28 72H28Q72 78 75 175Z" fill="#f4ab83" stroke="none"/>',hair:`<path d="M-46 0Q-50 -22 -40 -30M46 0Q50 -22 40 -30" fill="none" stroke="#eee" stroke-width="10"/>`,face:`<path d="M-40 30Q-34 74 0 76Q34 74 40 30Q20 24 0 28Q-20 24 -40 30Z" fill="#eee"/>`})+`<g class="thing" font-family="'Bowlby One',Impact,sans-serif" text-anchor="middle" fill="#1d3a5f" font-size="21"><text x="232" y="172" textLength="118" lengthAdjust="spacingAndGlyphs">ONLY GOD</text><text x="232" y="196" textLength="134" lengthAdjust="spacingAndGlyphs">CAN JUG ME</text></g>`)
+ tattoo:wrap('#ff8a2b',`<circle cx="340" cy="52" r="34" fill="#ffe34d"/><path d="M0 172Q60 140 130 168T280 160T400 172V260H0Z" fill="#4d9e3a"/><g stroke="${K}" stroke-width="4"><path d="M32 158H112Q106 204 72 204Q38 204 32 158Z" fill="#d6262f"/><path d="M52 202L40 250M92 202L104 250" /><path d="M52 138q-10-14 0-26t0-26M84 138q-10-14 0-26t0-26" fill="none" stroke="#fff"/></g>`+`<g transform="translate(232 78)" stroke="${K}" stroke-width="4" stroke-linejoin="round"><path d="M-130 190Q-122 60 -44 52H44Q122 60 130 190Z" fill="#f4ab83"/><path d="M-130 190Q-122 60 -58 52L-96 190ZM130 190Q122 60 58 52L96 190Z" fill="#3aa0dc"/></g>`+man(232,62,.82,{skin:'#f4ab83',top:'none" stroke="none',chest:'<path d="M-75 175Q-72 78 -28 72H28Q72 78 75 175Z" fill="#f4ab83" stroke="none"/>',hair:`<path d="M-46 0Q-50 -22 -40 -30M46 0Q50 -22 40 -30" fill="none" stroke="#eee" stroke-width="10"/>`,face:`<path d="M-40 30Q-34 74 0 76Q34 74 40 30Q20 24 0 28Q-20 24 -40 30Z" fill="#eee"/>`})+`<g class="thing" font-family="'Bowlby One',Impact,sans-serif" text-anchor="middle" fill="#1d3a5f" font-size="21"><text x="232" y="172" textLength="118" lengthAdjust="spacingAndGlyphs">ONLY GOD</text><text x="232" y="196" textLength="134" lengthAdjust="spacingAndGlyphs">CAN JUG ME</text></g>`),
+ // --- second batch ---
+ pens:wrap('#3fb4ff',`<rect y="218" width="400" height="42" fill="#1b6fb0"/><path d="M196 196V232M352 196V232" stroke="${K}" stroke-width="8"/><g class="thing"><rect x="166" y="58" width="218" height="140" rx="8" fill="#fff" stroke="${K}" stroke-width="5"/><text x="275" y="128" textLength="186" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-family="'Bowlby One',Impact,sans-serif" font-size="36" fill="#ff3d5a">penisland</text><path d="M196 158H334L354 166L334 174H196Z" fill="#ffc61a" stroke="${K}" stroke-width="4"/><path d="M334 158V174M212 158V174" stroke="${K}" stroke-width="4"/></g>`+man(82,112,.92,{skin:'#f6c39c',top:'#ff3d5a',look:4,hair:`<path d="M-46 -4Q-60 -60 0 -62Q60 -60 46 -4Q34 -34 -6 -34Q-34 -30 -46 -4Z" fill="#c9861e"/>`,neck:`<path d="M-20 76L0 92L20 76" fill="#fff"/>`})),
+ logo:wrap('#26315f',`<circle cx="62" cy="48" r="22" fill="#ffe9a8"/><rect y="210" width="400" height="50" fill="#1a7a4c"/><g class="thing" stroke="${K}" stroke-width="5"><path d="M276 40q-34-34-54 14M276 40q34-34 54 14M276 40V6" fill="none" stroke="#8fe3ff" stroke-width="7" stroke-linecap="round"/><path d="M250 212V66Q250 40 276 40Q302 40 302 66V212Z" fill="#e9c9a8"/><path d="M250 80H302" /><circle cx="236" cy="190" r="34" fill="#dcb58e"/><circle cx="316" cy="194" r="34" fill="#dcb58e"/><path d="M262 104h28M262 126h28M262 148h28" stroke="#ffe34d" stroke-width="7"/></g><path d="M196 214q10-22 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0V230H196Z" fill="#2fae6d" stroke="${K}" stroke-width="4"/>`+man(88,116,.9,{skin:'#e8a87c',top:'#8b1e3f',look:4,hair:`<path d="M-46 0Q-50 -24 -38 -34M46 0Q50 -24 38 -34" fill="none" stroke="#ddd" stroke-width="10"/>`,neck:`<path d="M-46 84Q0 142 46 84" fill="none" stroke="#ffc61a" stroke-width="9"/><circle cy="116" r="13" fill="#ffc61a"/>`})),
+ chant:wrap('#ff6fa5',`<rect y="216" width="400" height="44" fill="#b53269"/><rect x="40" y="16" width="320" height="46" fill="#fff" stroke="${K}" stroke-width="4"/><text x="200" y="49" textLength="280" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-family="'Bowlby One',Impact,sans-serif" font-size="28" fill="${K}">WE COME FIRST!</text>`+man(66,150,.66,{skin:'#8d5a3b',top:'#ffc61a',look:5,mouth:'<path d="M-12 42H12" fill="none"/>'})+man(336,150,.66,{skin:'#f3bd98',top:'#ffc61a',look:-5,mouth:'<path d="M-14 46Q0 36 14 46" fill="none"/>'})+`<g class="thing">${man(200,128,.86,{skin:'#f0b48c',top:'#2b2b8f',hair:`<path d="M-46 -14Q0 -34 46 -14V-28Q0 -48 -46 -28Z" fill="#ff3d5a"/>`,mouth:'<ellipse cy="42" rx="16" ry="14" fill="#7a1230"/>',chest:''})}<g stroke="${K}" stroke-width="4" fill="#f0b48c"><path d="M142 214L112 130M258 214L288 130" stroke="#2b2b8f" stroke-width="22" stroke-linecap="round"/><circle cx="110" cy="116" r="17"/><circle cx="290" cy="116" r="17"/></g></g>`),
+ mascot:wrap('#8ed63f',`<path d="M0 196H400V260H0Z" fill="#8a8f98"/><rect x="18" y="52" width="122" height="146" fill="#fff" stroke="${K}" stroke-width="4"/><path d="M8 52H150L138 20H20Z" fill="#ff3d5a" stroke="${K}" stroke-width="4"/><text x="79" y="92" textLength="100" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-family="'Bowlby One',Impact,sans-serif" font-size="18">HARDWARE</text><path d="M36 198V110H80V198" fill="#8fdcff" stroke="${K}" stroke-width="4"/><g class="thing" stroke="${K}" stroke-width="5" stroke-linecap="round"><path d="M212 150Q170 150 166 108M318 150Q360 150 364 108" fill="none" stroke="#f08a96" stroke-width="20"/><circle cx="166" cy="100" r="17" fill="#fff"/><circle cx="364" cy="100" r="17" fill="#fff"/><path d="M210 236V82Q210 28 265 28Q320 28 320 82V236Z" fill="#ff9dab"/><path d="M226 190q39 12 78 0M226 204q39 12 78 0" fill="none" stroke="#d9606f"/><circle cx="248" cy="98" r="12" fill="#fff"/><circle cx="282" cy="98" r="12" fill="#fff"/><circle cx="249" cy="100" r="4" fill="${K}"/><circle cx="281" cy="100" r="4" fill="${K}"/><path d="M240 128Q265 156 290 128Z" fill="#fff"/></g>`),
+ share:wrap('#f4f1ff',`<rect y="222" width="400" height="38" fill="#5f4bb6"/><rect x="26" y="16" width="348" height="196" rx="10" fill="#5f4bb6" stroke="${K}" stroke-width="5"/><path d="M58 176V54M58 176H244" stroke="#fff" stroke-width="4"/><path d="M72 150h26v24H72zM112 126h26v48h-26zM152 104h26v70h-26zM192 74h26v100h-26z" fill="#ffe34d" stroke="${K}" stroke-width="3"/><svg x="262" y="96" width="104" height="110" viewBox="0 0 104 110"><rect width="104" height="110" fill="#27b5a6"/>${man(52,50,.62,{skin:'#f6c39c',top:'#fff',hair:`<path d="M-46 -4Q-44 -58 4 -56Q50 -54 46 -4Q20 -40 -46 -4Z" fill="#6b3f1d"/>`,chest:'<path d="M0 78L-9 96L0 130L9 96Z" fill="#ff3d5a"/>'})}</svg><g class="thing"><rect x="146" y="26" width="222" height="58" rx="12" fill="#fff" stroke="${K}" stroke-width="4"/><circle cx="172" cy="55" r="15" fill="#ff6fa5" stroke="${K}" stroke-width="3"/><text x="195" y="49" font-family="Rubik,sans-serif" font-weight="700" font-size="15">Mum</text><text class="note" x="195" y="69" font-family="Rubik,sans-serif" font-size="13">Did the cream help?</text></g>`),
+ speech:wrap('#d8322f',`<rect y="220" width="400" height="40" fill="#8e1c1a"/><circle cx="292" cy="82" r="56" fill="#fff" opacity=".18"/>`+man(246,128,.74,{skin:'#f1c9a0',top:'#2c3140',look:-5,hair:`<path d="M-46 0Q-54 -56 0 -58Q54 -56 46 0Q34 -30 0 -30Q-34 -30 -46 0Z" fill="#222"/>`,mouth:'<path d="M-10 42H10" fill="none"/>',brow:'<path d="M-28 -18L-10 -24M10 -18H28" fill="none"/>'})+man(346,128,.74,{skin:'#f1c9a0',top:'#31519c',look:-5,hair:`<path d="M-46 30Q-60 -60 0 -60Q60 -60 46 30Q40 -14 24 -28Q0 -18 -24 -28Q-40 -14 -46 30Z" fill="#333"/>`,mouth:'<ellipse cy="42" rx="6" ry="7" fill="#7a1230"/>'})+`<g class="thing">${man(104,104,.9,{skin:'#f6c39c',top:'#f3e3c3',look:4,hair:`<path d="M-46 -6Q-50 -54 0 -56Q50 -54 46 -6Q20 -42 -46 -6Z" fill="#e3b23c"/>`,mouth:'<ellipse cy="42" rx="19" ry="13" fill="#7a1230"/>'})}</g><path d="M34 196H176L164 260H46Z" fill="#8a4b22" stroke="${K}" stroke-width="5"/><path d="M128 198L140 160" stroke="${K}" stroke-width="6"/><circle cx="142" cy="155" r="9" fill="#555" stroke="${K}" stroke-width="4"/>`),
+ mic:wrap('#18b9c9',`<rect y="220" width="400" height="40" fill="#0c7480"/><rect x="38" y="30" width="118" height="192" fill="#fff" stroke="${K}" stroke-width="5"/><circle cx="138" cy="130" r="7" fill="#ffc61a" stroke="${K}" stroke-width="3"/><text x="97" y="92" text-anchor="middle" font-family="'Bowlby One',Impact,sans-serif" font-size="34" fill="${K}">WC</text><path d="M60 214h28v-16q-14-8-28 0zM102 214h28v-16q-14-8-28 0z" fill="#333"/><rect x="226" y="40" width="126" height="182" rx="10" fill="#33283f" stroke="${K}" stroke-width="5"/><g class="thing" stroke="${K}" stroke-width="5"><circle cx="289" cy="158" r="46" fill="#6d5a86"/><circle cx="289" cy="158" r="17" fill="#ff3d5a"/><circle cx="289" cy="76" r="23" fill="#6d5a86"/><path class="blink" d="M214 100q-18 26 0 52M196 84q-28 42 0 84M364 100q18 26 0 52M382 84q28 42 0 84" fill="none" stroke="#ffe34d" stroke-width="8" stroke-linecap="round"/></g>`)
 };
 // ---------- scenes. k: d dodge, l lie, s slip, b blurt. m/mr: what it mutates into ----------
 const D=(t,r,m,mr)=>({k:'d',t,r,m,mr}),L=(t,r,f)=>({k:'l',t,r,f}),S=(t,r)=>({k:'s',t,r}),B=(t,e)=>({k:'b',t,e});
@@ -303,7 +312,262 @@ const scenes=[
   boom:['Spell check','"JUDGE! THERE\'S A D! THERE\'S AN E! IT\'S GOT TWO MORE FUCKING LETTERS, RON!" Ron goes very still. "Sheila," he says, "cancel the headstone."'],
   bust:['He can hear you','Ron buttons his shirt up, one button at a time, holding your eye. He gets the buttons wrong as well. You say nothing. You\'ve learned.'],
   saint:['In-law of the year','Not one word. On the drive home, your other half says "so, jug" and you have to pull over. You\'re there for an hour.'],
-  liar:['Matching set',"Tuesday, ten o'clock. It hurt. Yours says ONLY DOG CAN JUG ME. Ron cried. It's the closest you've ever been."]}}
+  liar:['Matching set',"Tuesday, ten o'clock. It hurt. Yours says ONLY DOG CAN JUG ME. Ron cried. It's the closest you've ever been."]}},
+{id:'pens',bg:'#3fb4ff',name:'The company name',sub:'A pen company, on an island',beats:[
+ {d:'Gary sells pens. Gary lives on an island. Gary whips the sheet off his new sign.',w:'Gary',t:"Pen Island! But all one word, like the website. Go on, say it.",o:[
+  D('Pen. Island. Nice.','"Faster," says Gary. "Run it together."','Pen. Is. Land. Pe... nice.','"You nearly had it. Do it again, but don\'t stop."'),
+  L('It rolls right off the tongue.','"THAT\'S the tagline!" He writes it on the wall.'),
+  B('Gary, that says penis.','penis')],q:'Gary spells it out for you, pointing at each letter. He gets to the S and keeps going.'},
+ {w:'Gary',t:"Four hundred thousand visitors already! They stay six seconds and leave very disappointed.",o:[
+  D("Maybe they weren't after pens.",'"What else would they be after?" Gary waits for an answer.','Maybe they wanted a bigger one.','"We do a jumbo," says Gary, hurt.'),
+  L('Great numbers, Gary.','"The reviews are odd, though," he says. "Nobody mentions ink."'),
+  B('They came for cock and got a fucking biro.','biro')],q:'"Six seconds," repeats Gary. "The wife says that\'s plenty."'},
+ {d:'Tina on reception hangs up the phone.',w:'Tina',t:'"Good morning, Penisland, how can I help you?" He hung up again. Am I saying it wrong?',o:[
+  D('Leave a little gap in the middle.','"Good morning, Pen... is land." Worse. So much worse.','Get a firmer grip on the front end.','"Of the phone?" says Tina.'),
+  S("You're saying it very, very right.",'Tina mouths it to herself. She looks at the sign. She looks at you.'),
+  L('You have a perfect phone voice.','"That\'s what the last caller said. He asked me to say it slower."')],q:'The phone rings again. Tina says it again. Somewhere, a man drops his phone.'},
+ {w:'Gary',t:"We've got quotes from real customers. 'Everyone loves Penisland.' 'Grandma's favourite.' I need one from you.",o:[
+  L("'I love Pen Island.'",'"Lovely. And your photo next to it," says Gary. "Forty metres wide."','quote'),
+  D('Can I stay anonymous?','"\'I love Penisland\', Anonymous," writes Gary. "Mysterious."','Can I stay hard? HARD to reach. Anonymous.','"Hard to reach," writes Gary. "Good angle."'),
+  B("'Smaller than it looks online.'",'small')],q:'"Speechless," writes Gary. "\'Penisland left me speechless.\' Perfect."'},
+ f=>f.quote?{d:"Gary's nephew holds up the finished billboard. It's your face, mouth open, beside the word.",w:'Gary',t:"It goes up by the motorway tonight. We cropped it so the nib's pointing at you.",o:[
+  L('What an honour.','"We\'ve done buses too," says Gary. "It goes right round the back."'),
+  D('Is there another photo?','"There\'s one where your eyes are shut. Looks like you\'re enjoying it more."','Is there one without the facial?','"Without the facial what?" says Gary. "Expression?"'),
+  S('My mother takes that motorway, Gary.','"Has she got something against pens?" Gary folds his arms.')],q:'Gary rolls it up. It doesn\'t want to stay rolled up.'}
+ :{d:"Gary opens a box of 10,000 caps. They say I'D RATHER BE ON PENISLAND.",w:'Gary',t:"One each! Pop it on. We're doing the staff photo at the bus stop.",o:[
+  L('(Put the cap on.)','A bus goes past. It slows down. Everybody gets their phone out.'),
+  D("I've got a funny shaped head.",'"So has the pen," says Gary, jamming it on you.','I\'ve got a funny shaped bellend. HEAD.','"There\'s a bell?" says Gary.'),
+  S('Did anyone proofread these?','"My priest," says Gary. "Took him ages."')],q:'Gary puts it on you himself, and gives the top a little pat.'},
+ {d:"A newspaper is on speakerphone. Everyone's looking at you.",w:'Journalist',t:"Just checking for the front page. Is that one word or two?",o:[
+  D('Two. Very much two.','"ONE!" yells Gary. "ONE WORD!"','Two. And a shaft.','"And a what?" Typing. So much typing.'),
+  L('One word, like the website.','A long silence. "And you\'re... happy with that?" says the journalist.'),
+  B("One word, mate. It's just a massive cock-up.",'press')],q:'"I\'ll put one word," says the journalist. You hear them high-five someone.'}],
+ ends:{penis:['Spelling it out','"Where?" says Gary. You show him. He goes white. "I named the boat this too," he says. "I named my DAUGHTER\'S PONY this."'],
+  biro:['Customer insight','Gary does some research that night. By morning he has fired the web team, kept the name, and tripled the prices. He buys a second island.'],
+  small:['Five stars','It becomes the best-selling slogan in the history of stationery. Your name is on every box. Your dad has one on his desk. He hasn\'t said anything.'],
+  press:['Front page','PEN BOSS IN MASSIVE COCK-UP, SAYS STAFF MEMBER. There\'s a photo. It\'s the one with your mouth open.'],
+  boom:['Read it again, Gary','"PENIS. LAND. IT\'S PENIS LAND. YOU\'VE BUILT A LAND OF PENIS." Gary reads the sign, slowly. "That," he says, "explains the coach tours."'],
+  bust:['Gary does the maths','Gary covers the last four letters with his hand. Then he covers a few at a time. Then he sits down in the sand. "Nan wore the hat to church," he says.'],
+  saint:['Lips sealed','Not a word. You get home, type the address to check the site, and forget the "land". Your partner walks in.'],
+  liar:['Face of Penisland','You are now brand ambassador. You\'re recognised at the airport. They ask you to say it. They always ask you to say it.']}},
+{id:'logo',bg:'#8f9cf5',name:'The new town hall',sub:'Grand opening, sunset',beats:[
+ {d:'The new town hall is two round domes with one very tall tower in the middle.',w:'Mayor Bruce',t:"We wanted something that stands up proudly and says who we are. What does it say to you?",o:[
+  L('Ambition.','"Yes! And it seems to get bigger as you walk towards it."'),
+  D("It's certainly tall.",'"The neighbouring town\'s is longer," says Bruce, "but ours is wider."',"It's certainly up.",'"Up?" says Bruce. "Of course it\'s up. What would it be, down?"'),
+  B("It says cock and balls, Bruce.",'cock')],q:'"Takes your breath away," says Bruce, looking up the shaft.'},
+ {d:'Helga, the architect, joins you.',w:'Helga',t:"People say the left dome hangs lower than the right. It's the slope. Is it noticeable?",o:[
+  D("It's a natural slope.",'"Exactly. And in winter they both shrink up a little. The concrete."',"It's a natural droop.",'"Concrete does not droop," says Helga.'),
+  S("I think that's pretty standard.",'"Standard for WHAT?" says Helga, taking out a pencil.'),
+  L("I hadn't noticed the domes.",'"But they are enormous," says Helga, deeply wounded.')],q:'Helga cups the air with both hands to show you the difference in height.'},
+ {w:'Mayor Bruce',t:"The gardener wants to trim the bushes round the base. Says it'll make the tower look bigger.",o:[
+  D('I like tidy landscaping.','"He\'s doing a strip up the front," says Bruce.','I like tidy manscaping.','"Man-what?" Bruce asks Helga. Helga looks at the bushes for a long time.'),
+  L('Keep the bushes. Very seventies.','"That\'s what my wife says!" says Bruce.'),
+  B("No one's looking at the bush, mate. Look at the size of that knob.",'bush')],q:'In the distance, a hedge trimmer starts up. You both wince.'},
+ {d:"Bruce's phone rings. It's the airport.",w:'Airport',t:"Our pilots keep laughing on approach. One missed the runway. Is there something on the tower?",o:[
+  D('Could it be the lights?','"The ones at the tip? Yes. They throb."','Could it be the bell end? The END. The lights.','"Say again, over?" You do not say again.'),
+  S("It's hard to miss, isn't it?",'Bruce slowly lowers the phone and looks at you.'),
+  L("Can't think what it'd be.",'"They\'ve put it on the map," says the airport. "It\'s just a drawing. It\'s the same drawing."')],q:'"They\'re going round again," says the airport. "They\'re asking for a photo."'},
+ {d:'There is a ribbon tied round the very top. It is tied too tight.',w:'Mayor Bruce',t:"We'd like you to do the honours. It's just a quick snip round the tip.",o:[
+  L("I'd be honoured.",'They hand you the big scissors. Every man in the crowd crosses his legs.'),
+  D("I'm not great with heights.",'"It\'s easy. Two hands on the shaft and shuffle up."',"I'm not great with helmets. HEIGHTS.",'"You\'ll need a helmet as well," says Bruce, frowning.'),
+  B("I'm not fucking circumcising a building.",'snip')],q:'They put the scissors in your hand and close your fingers round them.'},
+ {d:'The sun sets. The fountain at the top of the tower switches on. It goes everywhere.',w:'A visiting duchess',t:"Goodness! And how long does it go on for?",o:[
+  D("It's on a timer.",'"Three minutes," says Helga. "Then it needs half an hour."','About three minutes, then it goes to sleep.','The duchess coughs into her glove. It might have been a laugh.'),
+  L("It's a celebration of water.",'"It\'s in my hair," says the duchess.'),
+  B('Depends how hard he thinks about cricket.','duchess')],q:'You all stand there getting wet. Nobody meets anybody\'s eye.'}],
+ ends:{cock:['Civic pride','Bruce looks up at it for a full minute. "My father designed the first one," he says. You see the old photos later. It runs in the family.'],
+  bush:['Ground cover','You were next to the microphone. The gardener downs tools. The whole crowd has now looked at the knob, and there\'s no going back.'],
+  snip:['Cut short','The town splits on the issue. There\'s a referendum. Someone knits it a hat. You are asked to speak for both sides.'],
+  duchess:['Royal approval','The duchess laughs so hard she drops her tiara in the fountain. She comes back every year. She brings friends. She brings binoculars.'],
+  boom:['Erection day','"IT\'S A DICK, BRUCE. IT\'S GOT BALLS. IT\'S GOT A BUSH. IT\'S GOING OFF OVER THE DUCHESS." The fountain sputters, dribbles and stops. "Sorry," says Helga. "That never happens."'],
+  bust:['The penny drops','Helga turns her drawing upside down. Then back. "I have been so lonely," she says quietly, and everybody gives her a moment.'],
+  saint:['Key to the city','You said nothing, and they gave you the key to the city. It\'s a model of the building. You have to carry it home on the bus.'],
+  liar:['Head of Planning','Bruce has never met anyone who understands him like you do. You\'re on the committee for the tunnel.']}},
+{id:'chant',bg:'#ff6fa5',name:'The team chant',sub:'Courier depot, 7am, 80 staff',beats:[
+ {d:'Wayne has written a chant for his courier company. Everybody is standing in a circle.',w:'Wayne',t:"Came up with it in the shower. WE COME FIRST! Now you!",o:[
+  L('WE COME FIRST!','"LOUDER!" yells Wayne. "LIKE YOU MEAN IT!"'),
+  D('Is there a second line?','"Is there! WE COME FAST!"','Is there a second coming?','"There\'s about nine," says Wayne. "It builds."'),
+  B("That's a cry for help from your wife, Wayne.",'wife')],q:'"Shy!" says Wayne. "That\'s alright. We\'ll get it out of you."'},
+ {d:'Eighty people chant: WE COME ALL OVER NEW ZEALAND.',w:'Wayne',t:"It's about deliveries. Did that come across?",o:[
+  D('It came across.','"All across!" says Wayne. "Both islands!"','It came across everything.','"That\'s the spirit! ...Is that the spirit?"'),
+  S("It's a lot of coming, Wayne.",'"It\'s the right amount of coming," says Wayne. A vein appears.'),
+  L('Crystal clear. Parcels.','"THANK you," says Wayne, glaring at a woman who is crying with laughter.')],q:'A man at the back whispers "the South Island didn\'t ask for that".'},
+ {w:'Wayne',t:"Now the arms! Make a fist. Up and down, up and down, like you're shaking a can of paint!",o:[
+  L('(Do the action.)','"LOOK AT THAT TECHNIQUE!" You are moved to the front.','wrist'),
+  D("I've got a sore wrist.",'"Use the other one. It\'ll feel like somebody else is doing it."',"I've got a tired wrist.",'"Tired from WHAT?" says Wayne. Eighty people wait.'),
+  B("That's a wank. You're teaching eighty people to wank.",'wank')],q:'Seventy-nine fists go up and down. Yours is the only still one. It\'s worse, somehow.'},
+ {d:'Little Nigel from Accounts is out of breath.',w:'Nigel',t:"I can't do it. I always finish before everybody else, and then I just have to stand here.",o:[
+  D('Just pace yourself, mate.','"My wife says that. She says to hum."','Just think about your nan, mate.','"My nan?" says Nigel. "How would that help?" Then he tries it.'),
+  S("Yeah, that's going round.",'Nigel looks at Wayne. Wayne looks at you. Somebody snorts.'),
+  L("You're doing great, Nigel.",'"Really?" He finishes again.')],q:'"It\'s over so quickly," says Nigel, to nobody.'},
+ f=>f.wrist?{w:'Wayne',t:"With a wrist like that, you're leading it. Up on the roof. Here's the megaphone.",o:[
+  L('HARDER! FASTER! DELIVERIES!','Windows open all along the street. One person joins in.'),
+  D("I'm scared of roofs.",'"Out on the footpath, then. By the bus stop."',"I'm scared of going blind.",'"From the megaphone?" says Wayne.'),
+  B("I'm not wanking on a roof for minimum wage.",'roof')],q:'You are lifted onto the roof by people who do not know their own strength.'}
+ :{d:'There is a retirement home next door. The windows are open.',w:'Wayne',t:"From the top, really loud! Let's give the oldies next door something to get up for!",o:[
+  L("(Shout it. All of it.)",'A frail voice from next door shouts back, "NOT ANY MORE, LOVE."'),
+  D('Maybe just hum it?','Eighty people hum it, still doing the arms. It is so much worse.','Maybe just finish quietly?','"We NEVER finish quietly," says Wayne.'),
+  B("I'm not yelling 'we come' at somebody's nan.",'roof')],q:'They go without you. Next door, a walking frame hits the floor.'},
+ {d:'The door opens. It is six nuns, here to pick up a parcel. The arms are still going.',w:'Sister Agnes',t:"What marvellous energy! What is it you all do here?",o:[
+  D('Deliveries, Sister.','"In those positions?" says Sister Agnes.','Loads, Sister. Loads and loads.','"Of parcels," adds Wayne. "We drop our loads all over town."'),
+  L("We're a sort of choir.",'"Wonderful! Sunday at ten?" There\'s no way out of this.'),
+  B("Mostly come, Sister.",'nun')],q:'Sister Agnes gives the arm movement a little try. Nobody breathes.'}],
+ ends:{wife:['Domestic delivery','His wife is standing behind you. She runs Payroll. She doesn\'t say a word, but your next pay slip has a smiley face and an extra thousand dollars on it.'],
+  wank:['Can\'t be unseen','Eighty fists stop mid-air. Everyone looks at their own hand. Nobody can shake hands for a month. The depot becomes strangely polite.'],
+  roof:['Word on the street','The megaphone was on. There\'s applause from the bus stop. The retirement home sends a card. It\'s signed by everyone, and it\'s filthy.'],
+  nun:['Confession','"Oh, we know," says Sister Agnes. "We\'ve had the window open all morning." The nuns have bet on how long you\'d last. Sister Mary wins forty dollars.'],
+  boom:['The big finish','"YOU\'RE ALL JUST WANKING AND SHOUTING ABOUT IT!" It comes out exactly on the beat. Everyone repeats it. It\'s the new second verse.'],
+  bust:['Wayne goes quiet','Wayne says the chant again, under his breath. He stops at "all over". "I had it put on the vans," he says. "I had it put on Mum\'s van."'],
+  saint:['Strong, silent type','You didn\'t crack. That night you\'re half asleep when your arm starts doing it on its own. You have some explaining to do.'],
+  liar:['Lead vocalist',"You're captain of the chant. There's a national final. You come first."]}},
+{id:'mascot',bg:'#8ed63f',name:'The mascot',sub:'Thumbs Up Hardware, car park',beats:[
+ {d:"It's supposed to be a friendly thumb. The budget ran out before the thumbnail. It is two metres tall and pink.",w:'Deb, the owner',t:"Everyone, meet THUMBY! Who wants the first photo?",o:[
+  D("He's very... upright.",'"Took three blokes and a pump," says Deb.',"He's very... erect. ERECTED. Well erected.",'"Thank you," says Deb, slowly.'),
+  L('What a lovely thumb.','"THANK you. My husband won\'t stand next to it."','lovely'),
+  B("That's a dick with gloves on, Deb.",'glove')],q:'Thumby waves. He sways a bit afterwards. Nobody helps.'},
+ {d:'A muffled voice comes from inside.',w:'Kevin, in the thumb',t:"It's so hot in here. And whenever I bend over to say hello, people scream.",o:[
+  D('Try to stay upright, Kev.','"I did. That\'s when the bus driver crashed."','Try to stay soft, Kev.','"Soft?" says Kevin. "I\'m foam all the way through."'),
+  S("I'd scream too, to be honest.",'Thumby droops. It does not help the look.'),
+  L('You look great, Kev.','He gives you a thumbs up. It\'s just him, standing there.')],q:'Kevin sighs. The top of the thumb fogs up.'},
+ {w:'Deb',t:"Watch this! You squeeze him round the bottom and hand sanitiser shoots out the top!",o:[
+  D("That's very hygienic.",'"Goes four metres," says Deb. "We had to move the sausage sizzle."',"That's very satisfying. HYGIENIC.",'"He needs a minute between goes," says Deb, watching you.'),
+  L('Genius idea.','"Rub it in," says Deb. You rub it in.'),
+  B("That's not hygiene, that's a fucking finale.",'finale')],q:'She demonstrates. You close your eyes just in time.'},
+ {d:'Bev from Safety arrives with something enormous made of rubber.',w:'Bev',t:"He can't be out in public without protection. I've made him a hat. It rolls down.",o:[
+  D('Safety first, Bev.','"Leave a bit of room at the top," says Bev, rolling.','Ribbed first, Bev.','"It\'s not ribbed," says Bev. "Should it be ribbed?"'),
+  S('My dad should have had one of those.','Bev stops rolling. You watch her think about it.'),
+  L("It's a great hat.",'"One size fits most," says Bev. It doesn\'t fit. She tells him that\'s very impressive.')],q:'It goes on with a snap. Every car in the car park goes quiet.'},
+ f=>f.lovely?{d:'Kevin has fainted. They drag him out by the ankles.',w:'Deb',t:"You said he was lovely. You're about the right size. In you get.",o:[
+  L('(Get in the thumb.)','It\'s warm. It\'s damp. Something is dripping from the top.'),
+  D("I'm a bit claustrophobic.",'"There\'s a hole in the top. Breathe through that."',"I'm a bit cockstrophobic.",'"Is that the spiders one?" says Bev.'),
+  B("I'm not spending my Saturday as a cock.",'inside')],q:'You\'re in before you\'ve decided. Deb zips you up from behind.'}
+ :{d:'There\'s a long hiss. Thumby is losing air in front of two hundred people.',w:'Deb',t:"He's going down! Somebody say something to the crowd!",o:[
+  D("He's just tired, folks.",'"It happens to everyone!" yells a kind man at the back.',"This has never happened before, folks.",'The crowd groans. Deb gives you a very long look.'),
+  L("It's all part of the show!",'The crowd waits for him to get back up. He tries. They can all see him trying.'),
+  B("Show's over, he's gone floppy.",'inside')],q:'He folds in half, slowly, over a shelf of paint. Nobody looks away.'},
+ {d:'Dot, 88, puts on her glasses and looks him up and down.',w:'Dot',t:"Well! I haven't seen one of those since my Harold passed. What is it, dear?",o:[
+  D("It's a thumb.",'"It bloody isn\'t," says Dot.',"It's a thumb, Harold. DOT. It's a thumb, Dot.",'"Harold\'s had a nail," says Dot, thoughtfully.'),
+  L("It's a big friendly finger.",'"That\'s what Harold used to call it."'),
+  B("It's exactly what you think it is, Dot.",'dot')],q:'Dot asks for a hug. It\'s a long hug. Her eyes are shut.'}],
+ ends:{glove:['Hand job','"It\'s a THUMB," says Deb. "Look, here are the other four." A truck pulls up. She\'s ordered a whole hand. They\'re all like that.'],
+  finale:['Clean-up, aisle two','A man in a good suit wipes his glasses. He\'s from head office. He wants one in every store.'],
+  inside:['Went down badly','It makes the six o\'clock news. They have to blur it. The blurring makes it look so much worse.'],
+  dot:['Dot knows','"Thought so," says Dot. She comes every Saturday. She brings a folding chair. She brings the girls from bowls.'],
+  boom:['Two thumbs up','"IT\'S A PENIS, DEB. IT SQUIRTS. IT\'S GOT A RUBBER ON." A hush. Then Thumby turns round, slowly. "I told my kids I was a thumb," says Kevin.'],
+  bust:['Deb squints','Deb steps back. Steps back again. Closes one eye. "Get the tarp," she says quietly. The tarp makes it look like a ghost one.'],
+  saint:['Firm handshake','Not a word, all day. At home your partner asks how work was, and you hold up your thumb to say "good", and then you can\'t stop screaming.'],
+  liar:['Employee of the month','You\'re the new Thumby, full time. There\'s a parade. It\'s raining. They\'ve asked Bev to bring the hat.']}},
+{id:'share',bg:'#b9a8ff',name:'The screen share',sub:'Quarterly update, 200 people watching',beats:[
+ {n:'Did the cream help?',d:"Colin is sharing his screen. He can't see his notifications. Everyone else can. MUM: Did the cream help your bottom?",w:'Colin',t:"So, as you can all see, we've had a bit of a flare-up in the third quarter.",o:[
+  D('Impressive growth, Colin.','"It\'s spreading into new areas," says Colin, pointing at the chart.','Have you had it looked at?','"By two accountants," says Colin. "One had to sit down."'),
+  L('Great slide.','"I\'ll leave it up, then," says Colin. He leaves it up.'),
+  B("Your mum's asking about your arse.",'arse')],q:'Two hundred people turn their cameras off at exactly the same time.'},
+ {n:"Don't scratch it, Colin",d:"MUM: Don't scratch it. MUM: I can tell when you're scratching it.",w:'Colin, scratching',t:"Sorry, bit of an itch. Any questions so far?",o:[
+  D('No questions from me.','"I\'ve clearly been very open," says Colin.','No itches from me.','Colin\'s hand stops moving. He checks he\'s on mute. He isn\'t.'),
+  S('Should you be scratching that?','"Scratching what?" says Colin. You\'ve said too much.'),
+  L('All very clear.','"Good," says Colin. "It wasn\'t clear last week. It was sort of yellow. The chart."')],q:'He shifts in his chair. There\'s a squelch. He blames the chair.'},
+ {n:"I've shown Pam the photo",d:"MUM: Got your photo. I've shown Pam.",w:'Colin',t:"Next, a picture I'm very proud of. It took me ages to get the angle right.",o:[
+  D('Maybe just describe it?','"Pink, mostly," says Colin. "Bit of purple at the edges. It\'s a sunset."','Maybe just show Pam?','"Who\'s Pam?" says Colin. "MY Pam? Mum\'s Pam?"'),
+  L("Can't wait to see it.",'It IS a sunset. Two hundred people exhale. One is crying.'),
+  B("Pam's already fucking seen it, Colin.",'pam')],q:'The file takes nine seconds to load. Nobody has ever lived through a longer nine seconds.'},
+ {n:"Pam says it shouldn't be green",d:"MUM: Pam says it shouldn't be that colour. Priya from Finance unmutes.",w:'Priya',t:"Sorry, is anyone else seeing the, um. On the screen. The... Pam?",o:[
+  D("You're breaking up, Priya.",'"No I\'m not," says Priya, in perfect sound.',"You're breaking out, Priya.",'"Somebody is," says Priya.'),
+  S('Yes, Priya. We ALL see it.','"See what?" says Colin, leaning in so close you can count his nose hairs.'),
+  L('Seeing what, Priya?','"Oh God," says Priya. "I\'ve been under a lot of stress."','gas')],q:'Priya types "PAM???" in the chat. Forty people give it a thumbs up.'},
+ f=>f.gas?{n:'Is it weeping? Pam says ask',d:'MUM: Is it weeping? Priya is holding her own face.',w:'Priya',t:"If nobody else can see it, I'm going to read it out loud, and somebody please tell me I'm well.",o:[
+  D("Let's take five minutes.",'"I\'m fine to keep going," says Colin. "I\'ve got a cushion."',"Let's take a bum. BREAK.",'"Oh thank GOD," says Priya.'),
+  L('Maybe have a lie-down, Priya.','She leaves the call. She takes a year off. She writes a book about it.'),
+  B("You're fine, Priya. It's Colin's arse that isn't.",'weep')],q:'"I-S I-T W-E-E-P," spells Priya, rocking.'}
+ :{n:'Is it weeping? Pam says ask',d:'MUM: Is it weeping? The chat is now nothing but crying faces.',w:'Colin',t:"Wow, lots of emotion in the chat! Is it my delivery?",o:[
+  D("You're very... open today.",'"My mum says I should let the air get to it," says Colin. "My personality."',"You're very... inflamed today.",'"Inflamed with PASSION," says Colin. He writes down "inflamed?"'),
+  L("It's very moving, Colin.",'"I might stand up for the next bit," says Colin. He does seem happier standing.'),
+  B("It's your weeping arse, Colin.",'weep')],q:'"I\'ll take that as a yes," says Colin, and turns the brightness up.'},
+ {n:'Incoming video call...',d:"MUM IS CALLING. Colin's laptop answers by itself. She fills the whole screen. She's holding a tube.",w:"Colin's mum",t:"Hello, loves! He can't reach it himself. Which one of you lives closest?",o:[
+  D("He's in a meeting, Colin's Mum.",'"I know, pet, I can see his little face. Turn round, Colin."',"He's in a meeting. Bottom of the agenda.",'"That\'s where it is, yes," says Colin\'s mum.'),
+  L("He's doing really well.",'"He\'s a brave boy," she says. "He cried when Pam did it."'),
+  B("Chuck us the fucking tube, I'll do it.",'tube')],q:'Everybody suddenly lives very, very far away.'}],
+ ends:{arse:['Any other business','Colin looks at the notification. He looks at the camera. "It did help, actually," he says, and carries on with slide four. You have never respected anyone more.'],
+  pam:['Reply all','Pam is on the call. Pam works here. Pam is Head of People. "It was very clear lighting," says Pam.'],
+  weep:['Out in the open','There\'s a pause. Then a voice: "I\'ve got it too." Then another. By the end, eleven people have come forward. Colin starts a support group. It\'s standing room only.'],
+  tube:['Going above and beyond','You win the Team Player award. There\'s a photo of you and Colin. You\'re both standing up. Only one of you has to.'],
+  boom:['Full transparency','"STOP SHARING, COLIN! STOP SHARING YOUR SCREEN, AND STOP SHARING YOUR ARSE WITH PAM!" Colin clicks the wrong button. Now it\'s the photo.'],
+  bust:['Colin turns his head','Colin sees the little box in the corner. He reads it. He scrolls up. He reads all of it, out loud, in his presenting voice, because he is in shock.'],
+  saint:['Meeting recorded','You held it together for the whole hour. Then the recording gets sent out, with automatic captions, and a summary. Action item one: Pam to follow up.'],
+  liar:['Emergency contact',"Colin thinks you're a good listener. So does his mum. You're in the group chat now. There are photos. Pam says hi."]}},
+{id:'speech',bg:'#d8322f',name:'The translation',sub:'The big client dinner',beats:[
+ {d:"Greg learned a Japanese speech from an app. Ms Mori, the interpreter, leans over to tell you what he's really saying.",w:'Ms Mori',t:"He has just thanked our guests for their moist grandmothers.",o:[
+  D('They do look surprised.','"The older gentleman\'s grandmother is a judge," whispers Ms Mori.','They do look moist.','Ms Mori closes her notebook, opens it again, and writes "moist" twice.'),
+  L("I'm sure they know what he means.",'"They know what he SAID," says Ms Mori.'),
+  B("He's insulted everybody's nan in one go.",'nans')],q:'Greg gives you a wink. He thinks it\'s going beautifully.'},
+ {d:'Greg is now making a gesture with both hands.',w:'Ms Mori',t:'He says he would like to enter them slowly, from behind. I believe he means the market.',o:[
+  D("Let's see where he goes with it.",'"Deeper," reports Ms Mori. "He says deeper."',"Let's see how far he gets in.",'"All the way, he says," whispers Ms Mori. "He is asking them to relax."'),
+  S('Please, please correct him.','"I am paid by the hour," says Ms Mori.'),
+  L("It's a common business term.",'Ms Mori writes that down. She will use it at her next job.')],q:'Greg does the gesture again, in case the people at the back missed it.'},
+ {d:'Mr Tanaka, the client, turns to you. His English is perfect.',w:'Mr Tanaka',t:"Your boss says there is a small horse in his trousers, and it is sad. Is the horse alright?",o:[
+  D('The horse is fine.','"He says that it has not been ridden since March," says Mr Tanaka.','The horse is small.','"He did say," says Mr Tanaka. "He said it several times."'),
+  L("We're a very animal-friendly company.",'Mr Tanaka looks under the table. Then he politely moves his chair.'),
+  B("It's the saddest little horse in the building.",'horse')],q:'You both look at Greg\'s trousers. Greg waves.'},
+ {d:'Greg sits down, sweating and delighted.',w:'Greg',t:"Nailed it. I think the lady on the end was crying. How was my accent?",o:[
+  L('Beautiful. Like a local.','"Then I\'ll do the contract in Japanese as well!" says Greg.','accent'),
+  D('Very memorable.','"I did a joke about my mother," says Greg. There was no joke. That was the horse bit.','Very penetrating.','"That\'s what I was going for," says Greg. Ms Mori nods.'),
+  S('She was crying, yes.','"Good crying?" asks Greg. You drink your whole glass of water.')],q:'"Too moved to speak," says Greg, and pats your knee.'},
+ f=>f.accent?{d:"Greg waves Ms Mori away. He's negotiating the contract himself.",w:'Greg',t:"Hear that? He said yes! I've just offered them our very best price!",o:[
+  D('What did you offer, exactly?','Ms Mori holds up two fingers, then points to where your kidneys are.','What did you offer, and is it a horse?','"Why would it be a horse?" says Greg.'),
+  L('Great work, Greg.','Mr Tanaka signs immediately. He\'s asked for a cool box.'),
+  B("You've just sold them your fucking kidneys.",'kidney')],q:'Ms Mori mimes a saw. Greg thinks it\'s a violin.'}
+ :{d:'Greg gets back up. He has brought a ukulele.',w:'Greg',t:"Now a traditional folk song, as a thank you! Everybody, clap along!",o:[
+  D('Is there time for a song?','"It\'s only eleven verses," says Greg.','Is there a verse about the horse?','"How do you know about the horse?" says Greg.'),
+  L('I love this one.','"Then get up here!" says Greg. You don\'t know the words. Neither does he.'),
+  B("Greg, verse two just offered them your fucking kidneys.",'kidney')],q:'"It is about his kidneys," whispers Ms Mori. "He says they can have them."'},
+ {d:'Mr Tanaka stands and raises his glass. The room goes silent. He looks straight at you.',w:'Mr Tanaka',t:"In return, I have learned a sentence in English from your boss's app. 'We long to lick your opportunity.' Is it correct?",o:[
+  D('Nearly perfect.','"Which part is wrong?" he asks. He has a pen ready.','Nearly lickable.','"Like-able," writes Mr Tanaka. "Lick-able. Thank you."'),
+  L("It's perfect.",'The whole table says it together. Twice. Greg has tears in his eyes.'),
+  B("Buy it a drink first, Mr Tanaka.",'lick')],q:'"LICK," he repeats, more clearly, in case that was the problem.'}],
+ ends:{nans:['Respect your elders','Mr Tanaka hears you. He thinks about it. "Mine WAS quite moist," he says, and laughs until his chair goes over. The deal is signed on a napkin.'],
+  horse:['Horse whisperer','They send a gift the next week. It\'s a very small saddle. Greg has it framed. He never asks what it\'s for.'],
+  kidney:['Signed and sealed','Greg laughs. Ms Mori doesn\'t. Greg stops laughing. It takes four lawyers to get one of them back.'],
+  lick:['Lost for words','Ms Mori translates it exactly. The roof comes off. You\'re invited to Osaka. Greg isn\'t.'],
+  boom:['Loud and clear','"THERE IS NO FUCKING HORSE! NOBODY\'S ENTERING ANYBODY! LEAVE THE NANS ALONE!" Ms Mori translates it word for word. She gets a standing ovation.'],
+  bust:['Greg checks the app','Greg looks at his phone. He scrolls up. "Oh," he says. "It\'s been set to Dating." He scrolls further. "Oh, NO."'],
+  saint:['Diplomatic immunity','Not a flicker. The Foreign Ministry rings on Monday. They\'ve heard about you. They have a much worse guy.'],
+  liar:['Cultural adviser',"Greg's learning French next, for the Paris trip. He's put you in charge of checking it. Chapter one is called 'The Horse'."]}},
+{id:'mic',bg:'#18b9c9',name:'The hot mic',sub:'Conference keynote, 900 people',beats:[
+ {d:"Malcolm, the CEO, has popped to the toilet before his big speech. His mic is on. The speakers are enormous. A belt buckle hits the floor.",w:'Tina, the organiser',t:"Oh no. Oh no, no, no. Should somebody go and tell him?",o:[
+  D("He'll be quick.",'He is not quick. There\'s a groan, and then what sounds like a countdown.',"He'll be a while. I saw his lunch.",'"What did he have?" whispers Tina. The speakers tell her.'),
+  L("I can't hear anything.",'A noise like a tuba falling down a fire escape. You hold eye contact with Tina throughout.'),
+  B('MALCOLM! WE CAN HEAR YOUR ARSE!','tannoy')],q:'"Here we go," says Malcolm, in surround sound.'},
+ {d:'MALCOLM, ECHOING: "Come on, big fella. Push through the pain. You were BORN for this."',w:'A man in row one',t:"Is this the keynote? It's really speaking to me.",o:[
+  L('Yes. This is the keynote.','He starts taking notes. "Push through the pain," he writes, and underlines it.','speech'),
+  D("It's more of a warm-up.",'"He\'s really straining for greatness," says the man.',"It's more of a clear-out.",'"Of old ideas," the man says, nodding slowly. He\'s not sure, though.'),
+  S("SOMETHING'S speaking to you.",'The man lowers his pen. He listens again. His face changes.')],q:'"Breathe," says Malcolm. Nine hundred people breathe.'},
+ {d:'A splash. A long silence. Then Malcolm says "Oh, that\'s a beauty."',w:'A foreign minister',t:"In my country, we do not applaud this. Should I applaud?",o:[
+  D("It's up to you, Minister.",'He claps, once. It catches on. There is a wave of applause. "Thank you," says Malcolm, confused.',"It's a number two, Minister. Up TO YOU.",'The minister turns to his aide. "Number two?" The aide resigns.'),
+  L("It's traditional here.",'The minister stands. His whole delegation stands. They bow to the speakers.'),
+  B('Wait and see if he sticks the landing.','landing')],q:'The minister checks his programme. This is listed as "Opening Remarks".'},
+ {d:"Malcolm is now on the phone to his mother.",w:'Malcolm, in stereo',t:"No, Mum, the staff are hopeless. Except the quiet one. Never says a word, no matter what. Bit creepy, actually.",o:[
+  D('No idea who he means.','Nine hundred heads turn. The spotlight operator finds you.','No idea poo he means.','"POO he means?" says Tina, in agony.'),
+  S("Oh, I've got plenty to say.",'Tina grabs your arm. "Not now," she begs. "Please. Not now."'),
+  L('What a kind thing to say.','"Also smells like ham," adds Malcolm.')],q:'You say nothing. "See?" says everybody\'s face.'},
+ f=>f.speech?{d:'The crowd is on its feet chanting PUSH THROUGH THE PAIN. A flush. No tap. Malcolm walks out, hand outstretched.',w:'The man in row one',t:"He's coming to shake hands! I'm first! Did you hear a tap? I didn't hear a tap.",o:[
+  L('Definitely heard a tap.','He shakes it with both hands. Then he wipes away a tear. With the hand.'),
+  D('Maybe just give him a wave?','"After a speech like THAT?" He goes in for the hug.','Maybe just give him a wipe?','The man looks at his hand. He looks at Malcolm\'s hand.'),
+  B("There was no fucking tap. Save yourself.",'tap')],q:'You watch it happen in slow motion. Palm to palm. Fingers, interlocking.'}
+ :{d:'A flush. No tap. Nine hundred people listened very hard, and there was no tap.',w:'Malcolm, hand outstretched',t:"There you are! Put it there! Oh, ignore that, it's just a bit damp.",o:[
+  L('(Shake the hand.)','It\'s warm. Why is it warm? You hear 900 people suck their teeth.'),
+  D("I've got a cold, sorry.",'"I\'ve got worse than that," says Malcolm, and takes your hand anyway.',"I've got standards, sorry.",'"Standards?" says Malcolm, over every speaker in the building.'),
+  B("There was no fucking tap, Malcolm.",'tap')],q:'He takes your silence for shyness and pats your cheek instead.'},
+ {d:'Malcolm jogs onto the stage, glowing. His mic is still on. It was always on.',w:'Malcolm',t:"Phew! I feel a stone lighter! Right, any questions about that last bit?",o:[
+  D('No. No questions. None.','"Really? I really let it all out there."','No. No number twos. QUESTIONS.','Somebody at the back leaves on their hands and knees.'),
+  L('It was very powerful.','"You should have been in there with me," says Malcolm.'),
+  B("Yeah. Are you okay? It sounded like a fucking tractor.",'tractor')],q:'You look at the floor. The floor speakers look back.'}],
+ ends:{tannoy:['Two-way radio','A terrible pause. Then, through every speaker: "...How LONG have you been able to hear it?" Nobody answers. "Since the buckle?" Nobody answers. "Right," says Malcolm.'],
+  landing:['Perfect score','Row four holds up scorecards. Nine. Nine. Ten. Six, from the minister, who has seen better at home.'],
+  tap:['Public health announcement','Nine hundred people put their hands in their pockets. Malcolm walks the whole length of the room with his arm out. It takes four minutes.'],
+  tractor:['Question time','"It\'s the fibre," says Malcolm, and answers in detail. He takes eleven follow-up questions. It\'s the highest-rated talk in the conference\'s history.'],
+  boom:['Over and out','"WASH YOUR HANDS! WASH THEM! WE HEARD EVERYTHING, YOU FILTHY TUBA!" You\'re standing next to a second microphone. It was also on.'],
+  bust:['Mic check','Malcolm follows your eyes down to his collar. There\'s a little green light. He taps it. BOOM BOOM, say the speakers. "Ah," he says. AH, say the speakers.'],
+  saint:['Not a peep','The quiet one, to the end. Malcolm gives you a promotion for your discretion. He shakes on it.'],
+  liar:['Keynote, volume two','The talk is now a bestseller called PUSH THROUGH THE PAIN. You wrote the foreword. There\'s an audiobook. It\'s just the recording.']}}
 ];
 // ---------- game ----------
 const $=i=>document.getElementById(i),key='dfsi-v1';
@@ -329,18 +593,19 @@ function meters(){
 const text=(you,dir,line)=>{for(const[i,t]of[['you',you],['dir',dir],['line',line]]){$(i).textContent=t||'';$(i).hidden=!t}};
 function beat(){
  let b=sc.beats[n];if(typeof b==='function')b=b(flags);
+ const note=$('stage').querySelector('.note');if(note&&b.n)note.textContent=b.n;
  text('',b.d,`${b.w}: "${b.t}"`);
  cur=b.o.map(o=>({...o})).sort(()=>Math.random()-.5);
  $('opts').innerHTML='';
  cur.forEach(o=>{const e=document.createElement('button');e.textContent=o.t;e.onclick=()=>pick(o);o.el=e;$('opts').append(e)});
  live=true;
- const len=(b.d||'').length+b.t.length+cur.reduce((a,o)=>a+o.t.length,0),T=5000+len*48;
- const mut=urge>=45?cur.find(o=>o.m):null;let left=T,last=performance.now();
+ const len=(b.d||'').length+b.t.length+cur.reduce((a,o)=>a+o.t.length,0),T=(5000+len*48)*(1-n*.07); // each question is 7% quicker, so the last gets about two thirds of the time
+ const mut=urge>=35?cur.find(o=>o.m):null;let left=T,last=performance.now();
  $('clock').style.visibility=saved.timer?'visible':'hidden';
  const tick=t=>{
   if(!live)return;left-=Math.min(100,Math.max(0,t-last));last=t;
   if(mut&&!mut.bad&&left<T*.55){mut.bad=true;mut.el.textContent=mut.m;mut.el.className='rude'}
-  if(saved.timer){$('clock').firstElementChild.style.width=Math.max(0,left/T*100)+'%';if(left<=0)return pick({k:'q',t:'...',r:b.q})}
+  if(saved.timer){$('clock').firstElementChild.style.width=Math.max(0,left/T*100)+'%';$('clock').classList.toggle('low',left<T*.3);if(left<=0)return pick({k:'q',t:'...',r:b.q})}
   raf=requestAnimationFrame(tick)};
  raf=requestAnimationFrame(tick);
 }
@@ -348,7 +613,7 @@ function pick(o){
  if(!live)return;stop();
  if(o.k==='b')return finish(o.e,o.t);
  const k=o.bad?'s':o.k;
- urge=Math.max(0,urge+{d:17,l:9,s:-22,q:24}[k]);
+ urge=Math.max(0,urge+{d:17,l:9,s:-14,q:24}[k]);
  if(k==='s')slips++;if(k==='l'){lies++;if(o.f)flags[o.f]=1}
  meters();
  text(k==='q'?'You say nothing.':`You: ${o.bad?o.m:o.t}`,'',o.bad?o.mr:o.r);
